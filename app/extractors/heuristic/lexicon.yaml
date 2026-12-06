@@ -1,0 +1,329 @@
+# Label lexicon for the heuristic extractor. Generic across providers: no provider names.
+# Every entry is a regular expression matched against *folded* text: lowercase, accents
+# removed, German umlauts spelled out (ae/oe/ue/ss). Word boundaries are added in code.
+# Add a language by adding its labels here; no code change needed.
+
+header:
+  document_number:
+    - bill\s*(no|nr|number|#)\.?
+    - invoice\s*(no|nr|number|#)\.?
+    - statement\s*(no|number)\.?
+    - rechnung\s*(nr|nummer)\.?
+    - rechnungsnummer
+    - (facture|n[o°]\s*de\s*facture)\s*(no|n[o°])?\.?
+    - numero\s*de\s*facture
+  document_date:
+    - bill\s*date
+    - invoice\s*date
+    - statement\s*date
+    - date\s*of\s*(bill|issue|invoice)
+    - issue\s*date
+    - date\s*issued
+    - rechnungsdatum
+    - datum
+    - date\s*de\s*(la\s*)?facture
+    - (?<!due\s)(?<!pay\s)(?<!by\s)date
+  billing_period:
+    - billing\s*period
+    - billing\s*cycle
+    - service\s*period
+    - period
+    - periode
+    - zeitraum
+    - abrechnungszeitraum
+    - cycle
+  due_date:
+    - due\s*date
+    - due\s*by
+    - pay(able)?\s*by
+    - payment\s*due
+    - zahlbar\s*bis
+    - faellig(\s*am)?
+    - payable\s*avant\s*le
+    - date\s*d.echeance
+  currency:
+    - currency
+    - waehrung
+    - wahrung
+    - devise
+  issuer_id:
+    - gstin
+    - gst\s*(no|number|reg(istration)?)\.?
+    - ust-?\s*id(nr|-nr)?\.?
+    - vat\s*(no|number|reg(istration)?|id)\.?
+    - tax\s*(id|no|number)\.?
+    - neq
+    - abn
+    - siret
+    - tva\s*intracommunautaire
+    - company\s*(reg(istration)?|no)\.?
+    - cin
+    - board\s*id
+    - registration\s*(no|number)\.?
+  recipient_id:
+    - consumer\s*(no|number|id)\.?
+    - customer\s*(no|number|id|nr)\.?
+    - kunden-?\s*(nr|nummer)\.?
+    - kundennummer
+    - account\s*(no|number|nr|#)\.?
+    - compte
+    - client\s*(no|number)\.?
+    - contract\s*account\.?
+    - vertragskonto
+    - '(?<!bank\s)(?<!bank)account'
+  recipient_name:
+    - customer(?!\s*(no|nr|number|id|#))
+    - client(?!\s*(no|nr|number|id|#))
+    - kunde(?!n)
+    - bill\s*to
+    - name
+
+# A phrase naming the party that is paid: the issuer when no company suffix is printed.
+issuer_phrases:
+  - payable\s*to
+  - remit\s*(payment\s*)?to
+  - pay\s*to\s*the\s*order\s*of
+  - zahlbar\s*an
+  - a\s*l.ordre\s*de
+
+salutations:
+  - 'mr'
+  - 'mrs'
+  - 'ms'
+  - 'miss'
+  - 'dr'
+  - 'herr'
+  - 'frau'
+  - 'm'
+  - 'mme'
+  - 'mlle'
+  - 'smt'
+  - 'shri'
+  - 'sri'
+  - 'kum'
+recipient_headings:
+  - 'consumer'
+  - 'customer'
+  - 'account'
+  - 'account holder'
+  - 'bill to'
+  - 'kunde'
+  - 'client'
+  - 'abonne'
+company_suffixes:
+  - ltd
+  - limited
+  - pvt
+  - inc
+  - llc
+  - llp
+  - plc
+  - gmbh
+  - ag
+  - s\.?a\.?s?
+  - sarl
+  - b\.?v
+  - n\.?v
+  - co
+  - corp
+  - corporation
+  - company
+  - board
+  - authority
+  - kg
+  - spa
+  - srl
+doc_titles:
+  - 'bill'
+  - 'invoice'
+  - 'rechnung'
+  - 'facture'
+  - 'statement'
+  - 'stromrechnung'
+
+columns:
+  number:
+    - 'no'
+    - 'pos'
+    - 'sr\.?\s*no'
+    - 's\.?\s*no'
+    - 'nr'
+    - '#'
+    - 'item\s*no'
+  description:
+    - 'description'
+    - 'beschreibung'
+    - 'particulars'
+    - 'details'
+    - 'designation'
+    - 'libelle'
+    - 'item'
+    - 'leistung'
+    - 'bezeichnung'
+  code:
+    - 'rate\s*code'
+    - 'plan\s*code'
+    - 'tariff\s*code'
+    - 'code'
+    - 'tarif'
+    - 'tariff'
+  quantity:
+    - 'qty'
+    - 'quantity'
+    - 'menge'
+    - 'units'
+    - 'qte'
+    - 'quantite'
+    - 'usage'
+    - 'consumption'
+  unit:
+    - 'unit'
+    - 'uom'
+    - 'einheit'
+    - 'unite'
+  rate:
+    - 'rate'
+    - 'unit\s*price'
+    - 'price'
+    - 'preis'
+    - 'prix'
+    - 'tarif\s*unitaire'
+    - 'einzelpreis'
+  amount:
+    - 'amount'
+    - 'betrag'
+    - 'montant'
+    - 'total'
+    - 'charges?'
+    - 'value'
+
+amounts:
+  # checked in this order; the first kind that matches wins
+  tax_total:
+    - 'total\s*(des\s*)?tax(es)?'
+    - 'total\s*gst'
+    - 'steuern\s*gesamt'
+    - 'total\s*vat'
+  declared_total:
+    - 'amount\s*due'
+    - 'total\s*(amount\s*)?due'
+    - 'amount\s*payable'
+    - 'total\s*payable'
+    - 'net\s*payable'
+    - 'balance\s*due'
+    - 'zu\s*zahlen'
+    - 'montant\s*(du|a\s*payer)'
+    - 'total\s*a\s*payer'
+    - 'rechnungsbetrag'
+    - 'please\s*pay'
+    - 'endbetrag'
+    - 'amount\s*you\s*owe'
+    - 'total\s*amount\s*owed?'
+  previous_balance:
+    - 'previous\s*balance'
+    - 'balance\s*(brought\s*)?forward\s*from'
+    - 'opening\s*balance'
+    - 'saldo\s*vorperiode'
+    - 'vorheriger\s*saldo'
+    - 'solde\s*(precedent|anterieur)'
+    - 'previous\s*due'
+    - 'arrears\s*brought\s*forward'
+    - 'last\s*bill\s*amount'
+    - 'balance\s*from\s*last\s*bill'
+  payment:
+    - 'payments?\s*received'
+    - 'payments?\s*(thank\s*you|credited)'
+    - 'amount\s*paid'
+    - 'abschlaege\s*erhalten'
+    - 'zahlungen\s*erhalten'
+    - 'zahlungseingang'
+    - 'paiements?\s*recus?'
+    - 'payment\s*-?\s*thank'
+  balance_forward:
+    # previous balance less payments, printed as its own line: a check when both are
+    # printed, otherwise the balance brought into this bill
+    - 'balance\s*forward(?!\s*from)'
+    - 'balance\s*after\s*payments?'
+    - 'report\s*de\s*solde'
+    - 'saldovortrag'
+  subtotal_running:
+    - 'carried\s*forward'
+    - 'brought\s*forward'
+    - 'c\s*/\s*f'
+    - 'b\s*/\s*f'
+    - 'uebertrag'
+    - 'a\s*reporter'
+    - '^report'
+  subtotal:
+    - 'current\s*charges'
+    - 'total\s*current\s*charges'
+    - 'zwischensumme'
+    - 'sous-?\s*total'
+    - 'sub-?\s*total'
+    - 'new\s*charges'
+    - 'charges\s*this\s*(period|cycle)'
+    - 'frais\s*courants'
+    - 'net\s*amount'
+  tax:
+    - 'gst'
+    - 'hst'
+    - 'pst'
+    - 'qst'
+    - 'tps'
+    - 'tvq'
+    - 'cgst'
+    - 'sgst'
+    - 'igst'
+    - 'vat'
+    - 'mwst'
+    - 'ust'
+    - 'iva'
+    - 'tva'
+    - 'sales\s*tax'
+    - 'utility\s*users?\s*tax'
+    - 'uut'
+    - 'tax(es)?'
+    - 'levy'
+    - 'cess'
+    - 'duty'
+    - 'steuer'
+
+not_in_amount_due:
+  - 'not\s*part\s*of'
+  - 'invoiced\s*separately'
+  - 'billed\s*separately'
+  - 'settled\s*separately'
+  - 'not\s*included'
+  - 'nicht\s*enthalten'
+  - 'non\s*inclus'
+  - 'separately'
+projection:
+  - 'projected'
+  - 'projection'
+  - 'estimated?'
+  - 'estimate'
+  - 'forecast'
+  - 'budget\s*plan\s*:'
+  - 'average'
+  - 'usage\s*this'
+  - 'voraussichtlich'
+  - 'prevision'
+  - 'estimation'
+  - 'hochrechnung'
+
+card_amount_labels:
+  - 'amount'
+  - 'montant'
+  - 'betrag'
+  - 'total'
+  - 'charge'
+  - 'importe'
+card_connectors:
+  - 'at'
+  - '@'
+  - 'x'
+  - '×'
+  - 'a'
+  - 'zu'
+  - 'je'
+  - 'per'
