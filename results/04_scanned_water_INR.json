@@ -1,0 +1,732 @@
+{
+  "document": "04_scanned_water_INR",
+  "source_file": "04_scanned_water_INR.pdf",
+  "header": {
+    "document_number": "HMNW-2026-117452",
+    "document_date": "2026-11-24",
+    "issuer_name": "HILLCREST MUNICIPAL WATER BOARD",
+    "issuer_id": "HMNB-0441",
+    "recipient_name": "SMT. LALITHA IYENGAR",
+    "recipient_id": "CN-5530217",
+    "base_unit": "INR",
+    "declared_total": null,
+    "adjustment_1": null,
+    "adjustment_1_unit": "INR",
+    "adjustment_2": null,
+    "adjustment_2_unit": "INR",
+    "adjustment_3": "0",
+    "adjustment_3_unit": "INR",
+    "total_tax_amount": "0",
+    "billing_period_start": "2026-09-24",
+    "billing_period_end": "2026-11-23",
+    "due_date": null
+  },
+  "line_items": [
+    {
+      "line_number": 1,
+      "line_description": "WATER CHARGES DOMESTIC",
+      "classification_code": "WTR-D",
+      "quantity": "38",
+      "unit_of_measure": null,
+      "uom_as_printed": "Ku",
+      "unit_value": "12.7500",
+      "line_total": "484.50"
+    },
+    {
+      "line_number": 2,
+      "line_description": "SENÉRAGE CHANGÉ",
+      "classification_code": null,
+      "quantity": null,
+      "unit_of_measure": null,
+      "uom_as_printed": null,
+      "unit_value": null,
+      "line_total": null
+    },
+    {
+      "line_number": 3,
+      "line_description": "METER MAINTENANCE",
+      "classification_code": null,
+      "quantity": "1",
+      "unit_of_measure": "EA",
+      "uom_as_printed": "EA",
+      "unit_value": "22.5000",
+      "line_total": "22.50"
+    },
+    {
+      "line_number": 4,
+      "line_description": "WATER CONSERVATION CESS",
+      "classification_code": null,
+      "quantity": "38",
+      "unit_of_measure": "KL",
+      "uom_as_printed": "kL",
+      "unit_value": null,
+      "line_total": "24.70"
+    },
+    {
+      "line_number": 5,
+      "line_description": "S INTEREST ON ARREARS",
+      "classification_code": "IRT-A",
+      "quantity": null,
+      "unit_of_measure": null,
+      "uom_as_printed": null,
+      "unit_value": null,
+      "line_total": "16.25"
+    },
+    {
+      "line_number": 6,
+      "line_description": "TANKER SUPPLY 2 TRIPS",
+      "classification_code": "TNK-1",
+      "quantity": "2",
+      "unit_of_measure": "TRIP",
+      "uom_as_printed": "Trip",
+      "unit_value": "187.5000",
+      "line_total": null
+    },
+    {
+      "line_number": 7,
+      "line_description": "SENIOR CITIZEN REBATE Sch",
+      "classification_code": null,
+      "quantity": null,
+      "unit_of_measure": null,
+      "uom_as_printed": null,
+      "unit_value": null,
+      "line_total": "-50.00"
+    }
+  ],
+  "is_arithmetic_valid": false,
+  "needs_review": true,
+  "review_reasons": [
+    "missing:declared_total",
+    "ocr_engines_disagree:header.adjustment_1=540,79",
+    "unreadable:header.adjustment_2",
+    "unknown_unit:line_items[1].uom_as_printed=Ku",
+    "ocr_engines_disagree:line_items[2].line_total=144.35",
+    "ocr_engines_disagree:line_items[4].unit_value=0.6500",
+    "ocr_engines_disagree:line_items[6].line_total=375.00",
+    "page1:no_text_layer",
+    "page1:ocr_cross_check_agree76_disagree47",
+    "page1:deskewed_+2.25deg",
+    "unreadable:subtotal",
+    "reconciliation_incomplete:line_total,adjustment_1,adjustment_2,declared_total",
+    "low_confidence:header.base_unit=0.723",
+    "low_confidence:header.billing_period_end=0.336",
+    "low_confidence:header.billing_period_start=0.336",
+    "low_confidence:header.document_date=0.521",
+    "low_confidence:header.document_number=0.440",
+    "low_confidence:header.issuer_id=0.480",
+    "low_confidence:header.issuer_name=0.480",
+    "low_confidence:header.recipient_id=0.480",
+    "low_confidence:header.recipient_name=0.480",
+    "low_confidence:line_items[1].line_description=0.791",
+    "low_confidence:line_items[1].uom_as_printed=0.392",
+    "low_confidence:line_items[2].line_description=0.128",
+    "low_confidence:line_items[3].line_description=0.480",
+    "low_confidence:line_items[3].unit_of_measure=0.782",
+    "low_confidence:line_items[3].uom_as_printed=0.782",
+    "low_confidence:line_items[4].line_description=0.480",
+    "low_confidence:line_items[4].line_total=0.782",
+    "low_confidence:line_items[4].quantity=0.782",
+    "low_confidence:line_items[4].unit_of_measure=0.680",
+    "low_confidence:line_items[4].uom_as_printed=0.680",
+    "low_confidence:line_items[5].classification_code=0.636",
+    "low_confidence:line_items[5].line_description=0.480",
+    "low_confidence:line_items[6].classification_code=0.762",
+    "low_confidence:line_items[6].line_description=0.480",
+    "low_confidence:line_items[6].quantity=0.744",
+    "low_confidence:line_items[6].unit_of_measure=0.480",
+    "low_confidence:line_items[6].unit_value=0.784",
+    "low_confidence:line_items[6].uom_as_printed=0.480",
+    "low_confidence:line_items[7].line_description=0.480"
+  ],
+  "confidence": {
+    "header.document_number": "0.440",
+    "header.document_date": "0.521",
+    "header.issuer_name": "0.480",
+    "header.issuer_id": "0.480",
+    "header.recipient_name": "0.480",
+    "header.recipient_id": "0.480",
+    "header.base_unit": "0.723",
+    "header.billing_period_start": "0.336",
+    "header.billing_period_end": "0.336",
+    "header.adjustment_1": "0.000",
+    "header.adjustment_2": "0.000",
+    "line_items[1].quantity": "0.937",
+    "line_items[1].uom_as_printed": "0.392",
+    "line_items[1].line_total": "0.973",
+    "line_items[1].line_description": "0.791",
+    "line_items[1].classification_code": "0.805",
+    "line_items[1].unit_value": "0.961",
+    "line_items[2].line_total": "0.000",
+    "line_items[2].line_description": "0.128",
+    "line_items[3].quantity": "0.900",
+    "line_items[3].uom_as_printed": "0.782",
+    "line_items[3].unit_of_measure": "0.782",
+    "line_items[3].line_total": "0.984",
+    "line_items[3].line_description": "0.480",
+    "line_items[3].unit_value": "0.935",
+    "line_items[4].quantity": "0.782",
+    "line_items[4].uom_as_printed": "0.680",
+    "line_items[4].unit_of_measure": "0.680",
+    "line_items[4].line_total": "0.782",
+    "line_items[4].line_description": "0.480",
+    "line_items[4].unit_value": "0.000",
+    "line_items[5].line_total": "0.831",
+    "line_items[5].line_description": "0.480",
+    "line_items[5].classification_code": "0.636",
+    "line_items[6].quantity": "0.744",
+    "line_items[6].uom_as_printed": "0.480",
+    "line_items[6].unit_of_measure": "0.480",
+    "line_items[6].line_total": "0.000",
+    "line_items[6].line_description": "0.480",
+    "line_items[6].classification_code": "0.762",
+    "line_items[6].unit_value": "0.784",
+    "line_items[7].line_total": "0.800",
+    "line_items[7].line_description": "0.480"
+  },
+  "provenance": {
+    "header.document_number": {
+      "page": 1,
+      "bbox": [
+        0.1764,
+        0.1542,
+        0.2902,
+        0.1658
+      ],
+      "text_span": "HMNW-2026-117452",
+      "extractor": "heuristic"
+    },
+    "header.document_date": {
+      "page": 1,
+      "bbox": [
+        0.4292,
+        0.1564,
+        0.4975,
+        0.1636
+      ],
+      "text_span": "24-NOV-26",
+      "extractor": "heuristic"
+    },
+    "header.issuer_name": {
+      "page": 1,
+      "bbox": [
+        0.0924,
+        0.0729,
+        0.3291,
+        0.0807
+      ],
+      "text_span": "HILLCREST MUNICIPAL WATER BOARD",
+      "extractor": "heuristic"
+    },
+    "header.issuer_id": {
+      "page": 1,
+      "bbox": [
+        0.1611,
+        0.099,
+        0.2279,
+        0.112
+      ],
+      "text_span": "HMNB-0441",
+      "extractor": "heuristic"
+    },
+    "header.recipient_name": {
+      "page": 1,
+      "bbox": [
+        0.1772,
+        0.1703,
+        0.3299,
+        0.1778
+      ],
+      "text_span": "SMT. LALITHA IYENGAR",
+      "extractor": "heuristic"
+    },
+    "header.recipient_id": {
+      "page": 1,
+      "bbox": [
+        0.4437,
+        0.1694,
+        0.5197,
+        0.1778
+      ],
+      "text_span": "CN-5530217",
+      "extractor": "heuristic"
+    },
+    "header.base_unit": {
+      "page": 1,
+      "bbox": [
+        0.202,
+        0.4063,
+        0.2344,
+        0.414
+      ],
+      "text_span": "RS.",
+      "extractor": "heuristic"
+    },
+    "header.billing_period_start": {
+      "page": 1,
+      "bbox": [
+        0.1772,
+        0.1841,
+        0.2455,
+        0.1913
+      ],
+      "text_span": "24-SEP-26",
+      "extractor": "heuristic"
+    },
+    "header.billing_period_end": {
+      "page": 1,
+      "bbox": [
+        0.2764,
+        0.1844,
+        0.3444,
+        0.1913
+      ],
+      "text_span": "23-NOV-26",
+      "extractor": "heuristic"
+    },
+    "header.adjustment_1": {
+      "page": 1,
+      "bbox": [
+        0.567,
+        0.3508,
+        0.6109,
+        0.358
+      ],
+      "text_span": "540,79",
+      "extractor": "heuristic"
+    },
+    "header.adjustment_2": {
+      "page": 1,
+      "bbox": [
+        0.5529,
+        0.3647,
+        0.6079,
+        0.3724
+      ],
+      "text_span": "(500.001",
+      "extractor": "heuristic"
+    },
+    "line_items[1].quantity": {
+      "page": 1,
+      "bbox": [
+        0.4063,
+        0.2366,
+        0.4227,
+        0.2507
+      ],
+      "text_span": "38",
+      "extractor": "heuristic"
+    },
+    "line_items[1].uom_as_printed": {
+      "page": 1,
+      "bbox": [
+        0.4307,
+        0.2366,
+        0.4456,
+        0.2507
+      ],
+      "text_span": "Ku",
+      "extractor": "heuristic"
+    },
+    "line_items[1].line_total": {
+      "page": 1,
+      "bbox": [
+        0.5662,
+        0.2399,
+        0.6113,
+        0.2471
+      ],
+      "text_span": "484.50",
+      "extractor": "heuristic"
+    },
+    "line_items[1].line_description": {
+      "page": 1,
+      "bbox": [
+        0.1157,
+        0.2374,
+        0.2841,
+        0.2476
+      ],
+      "text_span": "WATER CHARGES DOMESTIC",
+      "extractor": "heuristic"
+    },
+    "line_items[1].classification_code": {
+      "page": 1,
+      "bbox": [
+        0.3192,
+        0.2366,
+        0.3608,
+        0.2507
+      ],
+      "text_span": "WTR-D",
+      "extractor": "heuristic"
+    },
+    "line_items[1].unit_value": {
+      "page": 1,
+      "bbox": [
+        0.4746,
+        0.2393,
+        0.5281,
+        0.2485
+      ],
+      "text_span": "12.7500",
+      "extractor": "heuristic"
+    },
+    "line_items[2].line_total": {
+      "page": 1,
+      "bbox": [
+        0.5674,
+        0.2537,
+        0.6105,
+        0.261
+      ],
+      "text_span": "144.35",
+      "extractor": "heuristic"
+    },
+    "line_items[2].line_description": {
+      "page": 1,
+      "bbox": [
+        0.1153,
+        0.2535,
+        0.2291,
+        0.2607
+      ],
+      "text_span": "SENÉRAGE CHANGÉ",
+      "extractor": "heuristic"
+    },
+    "line_items[3].quantity": {
+      "page": 1,
+      "bbox": [
+        0.4139,
+        0.2682,
+        0.4177,
+        0.2745
+      ],
+      "text_span": "1",
+      "extractor": "heuristic"
+    },
+    "line_items[3].uom_as_printed": {
+      "page": 1,
+      "bbox": [
+        0.4276,
+        0.2679,
+        0.4429,
+        0.2743
+      ],
+      "text_span": "EA",
+      "extractor": "heuristic"
+    },
+    "line_items[3].unit_of_measure": {
+      "page": 1,
+      "bbox": [
+        0.4276,
+        0.2679,
+        0.4429,
+        0.2743
+      ],
+      "text_span": "EA",
+      "extractor": "heuristic"
+    },
+    "line_items[3].line_total": {
+      "page": 1,
+      "bbox": [
+        0.5724,
+        0.2654,
+        0.6102,
+        0.2748
+      ],
+      "text_span": "22.50",
+      "extractor": "heuristic"
+    },
+    "line_items[3].line_description": {
+      "page": 1,
+      "bbox": [
+        0.1138,
+        0.2673,
+        0.2444,
+        0.2751
+      ],
+      "text_span": "METER MAINTENANCE",
+      "extractor": "heuristic"
+    },
+    "line_items[3].unit_value": {
+      "page": 1,
+      "bbox": [
+        0.4731,
+        0.2659,
+        0.5292,
+        0.2773
+      ],
+      "text_span": "22.5000",
+      "extractor": "heuristic"
+    },
+    "line_items[4].quantity": {
+      "page": 1,
+      "bbox": [
+        0.4059,
+        0.2809,
+        0.42,
+        0.2884
+      ],
+      "text_span": "38",
+      "extractor": "heuristic"
+    },
+    "line_items[4].uom_as_printed": {
+      "page": 1,
+      "bbox": [
+        0.4292,
+        0.2815,
+        0.4433,
+        0.2884
+      ],
+      "text_span": "kL",
+      "extractor": "heuristic"
+    },
+    "line_items[4].unit_of_measure": {
+      "page": 1,
+      "bbox": [
+        0.4292,
+        0.2815,
+        0.4433,
+        0.2884
+      ],
+      "text_span": "kL",
+      "extractor": "heuristic"
+    },
+    "line_items[4].line_total": {
+      "page": 1,
+      "bbox": [
+        0.5731,
+        0.2812,
+        0.6109,
+        0.2887
+      ],
+      "text_span": "24.70",
+      "extractor": "heuristic"
+    },
+    "line_items[4].line_description": {
+      "page": 1,
+      "bbox": [
+        0.113,
+        0.2776,
+        0.2902,
+        0.289
+      ],
+      "text_span": "WATER CONSERVATION CESS",
+      "extractor": "heuristic"
+    },
+    "line_items[4].unit_value": {
+      "page": 1,
+      "bbox": [
+        0.4819,
+        0.2815,
+        0.5265,
+        0.2884
+      ],
+      "text_span": "0.6500",
+      "extractor": "heuristic"
+    },
+    "line_items[5].line_total": {
+      "page": 1,
+      "bbox": [
+        0.5746,
+        0.2951,
+        0.6109,
+        0.3026
+      ],
+      "text_span": "16.25",
+      "extractor": "heuristic"
+    },
+    "line_items[5].line_description": {
+      "page": 1,
+      "bbox": [
+        0.092,
+        0.2923,
+        0.26,
+        0.3028
+      ],
+      "text_span": "S INTEREST ON ARREARS",
+      "extractor": "heuristic"
+    },
+    "line_items[5].classification_code": {
+      "page": 1,
+      "bbox": [
+        0.3223,
+        0.2948,
+        0.3601,
+        0.3028
+      ],
+      "text_span": "IRT-A",
+      "extractor": "heuristic"
+    },
+    "line_items[6].quantity": {
+      "page": 1,
+      "bbox": [
+        0.4086,
+        0.3081,
+        0.4189,
+        0.3164
+      ],
+      "text_span": "2",
+      "extractor": "heuristic"
+    },
+    "line_items[6].uom_as_printed": {
+      "page": 1,
+      "bbox": [
+        0.4261,
+        0.3084,
+        0.4582,
+        0.3184
+      ],
+      "text_span": "Trip",
+      "extractor": "heuristic"
+    },
+    "line_items[6].unit_of_measure": {
+      "page": 1,
+      "bbox": [
+        0.4261,
+        0.3084,
+        0.4582,
+        0.3184
+      ],
+      "text_span": "Trip",
+      "extractor": "heuristic"
+    },
+    "line_items[6].line_total": {
+      "page": 1,
+      "bbox": [
+        0.5651,
+        0.3087,
+        0.6102,
+        0.3172
+      ],
+      "text_span": "375.00",
+      "extractor": "heuristic"
+    },
+    "line_items[6].line_description": {
+      "page": 1,
+      "bbox": [
+        0.1145,
+        0.3089,
+        0.2738,
+        0.3167
+      ],
+      "text_span": "TANKER SUPPLY 2 TRIPS",
+      "extractor": "heuristic"
+    },
+    "line_items[6].classification_code": {
+      "page": 1,
+      "bbox": [
+        0.3184,
+        0.3056,
+        0.3562,
+        0.3192
+      ],
+      "text_span": "TNK-1",
+      "extractor": "heuristic"
+    },
+    "line_items[6].unit_value": {
+      "page": 1,
+      "bbox": [
+        0.4666,
+        0.3089,
+        0.5262,
+        0.3164
+      ],
+      "text_span": "187.5000",
+      "extractor": "heuristic"
+    },
+    "line_items[7].line_total": {
+      "page": 1,
+      "bbox": [
+        0.5594,
+        0.3222,
+        0.6094,
+        0.3311
+      ],
+      "text_span": "(50.00)",
+      "extractor": "heuristic"
+    },
+    "line_items[7].line_description": {
+      "page": 1,
+      "bbox": [
+        0.1165,
+        0.3178,
+        0.3452,
+        0.3339
+      ],
+      "text_span": "SENIOR CITIZEN REBATE Sch",
+      "extractor": "heuristic"
+    }
+  },
+  "reconciliation": {
+    "is_valid": false,
+    "tolerance": "0.01",
+    "components": {
+      "line_items": {
+        "value": "497.95",
+        "unit": "INR",
+        "counted": false,
+        "count": 7
+      },
+      "adjustment_1": {
+        "value": null,
+        "unit": "INR",
+        "counted": false,
+        "note": "unreadable"
+      },
+      "adjustment_2": {
+        "value": null,
+        "unit": "INR",
+        "counted": false,
+        "note": "unreadable"
+      },
+      "total_tax_amount": {
+        "value": "0",
+        "unit": "INR",
+        "counted": true,
+        "note": "not printed on the bill"
+      },
+      "adjustment_3": {
+        "value": "0",
+        "unit": "INR",
+        "counted": true,
+        "note": "not printed on the bill"
+      }
+    },
+    "expected_total": null,
+    "declared_total": null,
+    "diff": null,
+    "checks": [
+      {
+        "name": "line[1]",
+        "passed": true,
+        "expected": "484.5000",
+        "actual": "484.50",
+        "diff": "0.0000",
+        "note": null
+      },
+      {
+        "name": "line[3]",
+        "passed": true,
+        "expected": "22.5000",
+        "actual": "22.50",
+        "diff": "0.0000",
+        "note": null
+      },
+      {
+        "name": "amount_due",
+        "passed": false,
+        "expected": null,
+        "actual": null,
+        "diff": null,
+        "note": "incomplete"
+      }
+    ]
+  },
+  "adjustment_3_in_amount_due": null,
+  "extractors_used": [
+    "heuristic"
+  ],
+  "model_check": null,
+  "notes": []
+}

@@ -1,0 +1,31 @@
+{
+  "_source": "Written by hand from the printed scan, not from the service's output. The amount due is partly hidden by the DUPLICATE watermark; 1059.05 is what the visible digits and the bill's own figures agree on, and null (flagged) is also an acceptable answer.",
+  "accept_null": ["header.declared_total"],
+  "header": {
+    "document_number": "HMW-2026-117452",
+    "document_date": "2026-11-24",
+    "issuer_name": "HILLCREST MUNICIPAL WATER BOARD",
+    "issuer_id": "HMWB-0441",
+    "recipient_name": "SMT. LALITHA IYENGAR",
+    "recipient_id": "CN-5530217",
+    "base_unit": "INR",
+    "declared_total": "1059.05",
+    "adjustment_1": "540.75",
+    "adjustment_1_unit": "INR",
+    "adjustment_2": "-500.00",
+    "adjustment_2_unit": "INR",
+    "adjustment_3": "0",
+    "adjustment_3_unit": "INR",
+    "total_tax_amount": "0"
+  },
+  "line_items": [
+    {"line_number": 1, "line_description": "WATER CHARGES DOMESTIC", "classification_code": "WTR-D", "quantity": "38", "unit_of_measure": "KL", "uom_as_printed": "kL", "unit_value": "12.7500", "line_total": "484.50"},
+    {"line_number": 2, "line_description": "SEWERAGE CHARGE", "classification_code": "SWG-30", "quantity": null, "unit_of_measure": null, "uom_as_printed": null, "unit_value": null, "line_total": "145.35"},
+    {"line_number": 3, "line_description": "METER MAINTENANCE", "classification_code": "MM-1", "quantity": "1", "unit_of_measure": "EA", "uom_as_printed": "EA", "unit_value": "22.5000", "line_total": "22.50"},
+    {"line_number": 4, "line_description": "WATER CONSERVATION CESS", "classification_code": "WCC", "quantity": "38", "unit_of_measure": "KL", "uom_as_printed": "kL", "unit_value": "0.6500", "line_total": "24.70"},
+    {"line_number": 5, "line_description": "INTEREST ON ARREARS", "classification_code": "INT-A", "quantity": null, "unit_of_measure": null, "uom_as_printed": null, "unit_value": null, "line_total": "16.25"},
+    {"line_number": 6, "line_description": "TANKER SUPPLY 2 TRIPS", "classification_code": "TNK-1", "quantity": "2", "unit_of_measure": "TRIP", "uom_as_printed": "Trip", "unit_value": "187.5000", "line_total": "375.00"},
+    {"line_number": 7, "line_description": "SENIOR CITIZEN REBATE", "classification_code": "SCR", "quantity": null, "unit_of_measure": null, "uom_as_printed": null, "unit_value": null, "line_total": "-50.00"}
+  ],
+  "is_arithmetic_valid": true
+}

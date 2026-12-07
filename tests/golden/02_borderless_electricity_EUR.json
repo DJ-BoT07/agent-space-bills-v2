@@ -1,0 +1,31 @@
+{
+  "_source": "Written by hand from the printed bill, not from the service's output.",
+  "header": {
+    "document_number": "SRA-2026-1129-7741",
+    "document_date": "2026-11-24",
+    "issuer_name": "Stadtwerke Rheinaue AG",
+    "issuer_id": "DE301477219",
+    "recipient_name": "Herr Jonas Albrecht",
+    "recipient_id": "40-558201",
+    "base_unit": "EUR",
+    "declared_total": "691.10",
+    "adjustment_1": "12.40",
+    "adjustment_1_unit": "EUR",
+    "adjustment_2": "-255.00",
+    "adjustment_2_unit": "EUR",
+    "adjustment_3": "0",
+    "adjustment_3_unit": "EUR",
+    "total_tax_amount": "149.08"
+  },
+  "line_items": [
+    {"line_number": 1, "line_description": "Grundpreis / Base fee", "classification_code": "GP-S", "quantity": "3", "unit_of_measure": "MONTH", "uom_as_printed": "Monat", "unit_value": "11.9000", "line_total": "35.70"},
+    {"line_number": 2, "line_description": "Arbeitspreis Hochtarif / Energy, high-rate hours", "classification_code": "AP-HT", "quantity": "1287", "unit_of_measure": "KWH", "uom_as_printed": "kWh", "unit_value": "0.3125", "line_total": "402.19"},
+    {"line_number": 3, "line_description": "Arbeitspreis Niedertarif / Energy, low-rate hours", "classification_code": "AP-NT", "quantity": "410", "unit_of_measure": "KWH", "uom_as_printed": "kWh", "unit_value": "0.2640", "line_total": "108.24"},
+    {"line_number": 4, "line_description": "Netzentgelt Verteilnetz inkl. Entgelt fuer Abrechnung und Messung, Netzebene 6 / Network fee, billing and metering included", "classification_code": "NE-6", "quantity": "1697", "unit_of_measure": "KWH", "uom_as_printed": "kWh", "unit_value": "0.0812", "line_total": "137.80"},
+    {"line_number": 5, "line_description": "Messstellenbetrieb / Metering operation, pooled", "classification_code": null, "quantity": "3", "unit_of_measure": "MONTH", "uom_as_printed": "Monat", "unit_value": "1.8500", "line_total": "5.55"},
+    {"line_number": 6, "line_description": "Konzessionsabgabe / Concession fee", "classification_code": "KA", "quantity": "1697", "unit_of_measure": "KWH", "uom_as_printed": "kWh", "unit_value": "0.0199", "line_total": "33.77"},
+    {"line_number": 7, "line_description": "Umlagen nach gesetzlicher Regelung / Statutory levies", "classification_code": "UML", "quantity": "1697", "unit_of_measure": "KWH", "uom_as_printed": "kWh", "unit_value": "0.0450", "line_total": "76.37"},
+    {"line_number": 8, "line_description": "Gutschrift Treuebonus / Loyalty credit", "classification_code": "GS-TB", "quantity": null, "unit_of_measure": null, "uom_as_printed": null, "unit_value": null, "line_total": "-15.00"}
+  ],
+  "is_arithmetic_valid": true
+}

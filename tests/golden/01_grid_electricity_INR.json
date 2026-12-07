@@ -1,0 +1,40 @@
+{
+  "_source": "Written by hand from the printed bill, not from the service's output.",
+  "header": {
+    "document_number": "WPD/2026/11/0048217",
+    "document_date": "2026-11-24",
+    "issuer_name": "Westline Power Distribution Co. Ltd.",
+    "issuer_id": "27AAFCW6120R1ZP",
+    "recipient_name": "Mr. Sanjay Kulkarni",
+    "recipient_id": "170441290312",
+    "base_unit": "INR",
+    "declared_total": "5843.40",
+    "adjustment_1": "2310.50",
+    "adjustment_1_unit": "INR",
+    "adjustment_2": "-2000.00",
+    "adjustment_2_unit": "INR",
+    "adjustment_3": "0",
+    "adjustment_3_unit": "INR",
+    "total_tax_amount": "763.16"
+  },
+  "line_items": [
+    {"line_number": 1, "line_description": "Fixed charge, sanctioned load", "classification_code": "FC-R1", "quantity": "5", "unit_of_measure": "KW", "uom_as_printed": "kW", "unit_value": "130.0000", "line_total": "650.00"},
+    {"line_number": 2, "line_description": "Energy charge, 0 to 100 kWh", "classification_code": "EN-S1", "quantity": "100", "unit_of_measure": "KWH", "uom_as_printed": "kWh", "unit_value": "4.4100", "line_total": "441.00"},
+    {"line_number": 3, "line_description": "Energy charge, 101 to 300 kWh", "classification_code": "EN-S2", "quantity": "200", "unit_of_measure": "KWH", "uom_as_printed": "kWh", "unit_value": "7.5200", "line_total": "1504.00"},
+    {"line_number": 4, "line_description": "Energy charge, 301 to 500 kWh", "classification_code": "EN-S3", "quantity": "142", "unit_of_measure": "KWH", "uom_as_printed": "kWh", "unit_value": "10.6900", "line_total": "1517.98"},
+    {"line_number": 5, "line_description": "Wheeling charge", "classification_code": "WH-1", "quantity": "442", "unit_of_measure": "KWH", "uom_as_printed": "kWh", "unit_value": "1.1700", "line_total": "517.14"},
+    {"line_number": 6, "line_description": "Fuel adjustment charge", "classification_code": "FAC-26", "quantity": "442", "unit_of_measure": "KWH", "uom_as_printed": "kWh", "unit_value": "0.2580", "line_total": "114.04"},
+    {"line_number": 7, "line_description": "Regulatory asset charge", "classification_code": "RA-1", "quantity": "442", "unit_of_measure": "KWH", "uom_as_printed": "kWh", "unit_value": "0.0750", "line_total": "33.15"},
+    {"line_number": 8, "line_description": "Peak-hour surcharge, 6 pm to 10 pm", "classification_code": "TOD-P", "quantity": "64", "unit_of_measure": "KWH", "uom_as_printed": "kWh", "unit_value": "0.8000", "line_total": "51.20"},
+    {"line_number": 9, "line_description": "Off-peak rebate", "classification_code": "TOD-O", "quantity": null, "unit_of_measure": null, "uom_as_printed": null, "unit_value": null, "line_total": "-45.00"},
+    {"line_number": 10, "line_description": "Meter rent", "classification_code": "MR-1", "quantity": "1", "unit_of_measure": "EA", "uom_as_printed": "EA", "unit_value": "35.0000", "line_total": "35.00"},
+    {"line_number": 11, "line_description": "Smart-meter charge", "classification_code": "SM-1", "quantity": "1", "unit_of_measure": "EA", "uom_as_printed": "EA", "unit_value": "12.5000", "line_total": "12.50"},
+    {"line_number": 12, "line_description": "Green energy contribution", "classification_code": "GE-1", "quantity": "442", "unit_of_measure": "KWH", "uom_as_printed": "kWh", "unit_value": "0.0500", "line_total": "22.10"},
+    {"line_number": 13, "line_description": "Pollution control cess", "classification_code": "PC-1", "quantity": "442", "unit_of_measure": "KWH", "uom_as_printed": "kWh", "unit_value": "0.0110", "line_total": "4.86"},
+    {"line_number": 14, "line_description": "Late payment charge, previous bill", "classification_code": "LPC", "quantity": null, "unit_of_measure": null, "uom_as_printed": null, "unit_value": null, "line_total": "28.40"},
+    {"line_number": 15, "line_description": "Prompt-payment discount, 1% of energy", "classification_code": "PPD", "quantity": null, "unit_of_measure": null, "uom_as_printed": null, "unit_value": null, "line_total": "-34.63"},
+    {"line_number": 16, "line_description": "Interest on security deposit", "classification_code": "SD-INT", "quantity": null, "unit_of_measure": null, "uom_as_printed": null, "unit_value": null, "line_total": "-22.00"},
+    {"line_number": 17, "line_description": "Lifeline units subsidy", "classification_code": "SUB-L", "quantity": null, "unit_of_measure": null, "uom_as_printed": null, "unit_value": null, "line_total": "-60.00"}
+  ],
+  "is_arithmetic_valid": true
+}

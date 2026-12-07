@@ -1,0 +1,29 @@
+{
+  "_source": "Written by hand from the printed bill, not from the service's output.",
+  "header": {
+    "document_number": "BWM-2611-0093321",
+    "document_date": "2026-11-26",
+    "issuer_name": "Brightwave Mobile Pvt. Ltd.",
+    "issuer_id": "29AAHCB7305D1ZV",
+    "recipient_name": "Ms. Ananya Rao",
+    "recipient_id": "BW-4471902",
+    "base_unit": "INR",
+    "declared_total": "882.52",
+    "adjustment_1": "420.00",
+    "adjustment_1_unit": "INR",
+    "adjustment_2": "-420.00",
+    "adjustment_2_unit": "INR",
+    "adjustment_3": "18.40",
+    "adjustment_3_unit": "USD",
+    "total_tax_amount": "134.62"
+  },
+  "line_items": [
+    {"line_number": 1, "line_description": "Postpaid plan rental, Plan 599", "classification_code": "PL-599", "quantity": "1", "unit_of_measure": "MONTH", "uom_as_printed": "Month", "unit_value": "599.0000", "line_total": "599.00"},
+    {"line_number": 2, "line_description": "Data beyond plan allowance", "classification_code": "DT-X", "quantity": "2.6", "unit_of_measure": "GB", "uom_as_printed": "GB", "unit_value": "15.0000", "line_total": "39.00"},
+    {"line_number": 3, "line_description": "Local and STD voice beyond plan", "classification_code": "VC-X", "quantity": "143", "unit_of_measure": "MIN", "uom_as_printed": "Min", "unit_value": "0.8000", "line_total": "114.40"},
+    {"line_number": 4, "line_description": "SMS beyond plan", "classification_code": "SMS-X", "quantity": "62", "unit_of_measure": "SMS", "uom_as_printed": "SMS", "unit_value": "0.2500", "line_total": "15.50"},
+    {"line_number": 5, "line_description": "Caller tune subscription", "classification_code": "CT-1", "quantity": "1", "unit_of_measure": "MONTH", "uom_as_printed": "Month", "unit_value": "30.0000", "line_total": "30.00"},
+    {"line_number": 6, "line_description": "Loyalty credit", "classification_code": "CR-LOY", "quantity": null, "unit_of_measure": null, "uom_as_printed": null, "unit_value": null, "line_total": "-50.00"}
+  ],
+  "is_arithmetic_valid": true
+}

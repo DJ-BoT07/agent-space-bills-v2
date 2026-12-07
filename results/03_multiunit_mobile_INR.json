@@ -1,0 +1,825 @@
+{
+  "document": "03_multiunit_mobile_INR",
+  "source_file": "03_multiunit_mobile_INR.pdf",
+  "header": {
+    "document_number": "BWM-2611-0093321",
+    "document_date": "2026-11-26",
+    "issuer_name": "Brightwave Mobile Pvt. Ltd.",
+    "issuer_id": "29AAHCB7305D1ZV",
+    "recipient_name": "Ms. Ananya Rao",
+    "recipient_id": "BW-4471902",
+    "base_unit": "INR",
+    "declared_total": "882.52",
+    "adjustment_1": "420.00",
+    "adjustment_1_unit": "INR",
+    "adjustment_2": "-420.00",
+    "adjustment_2_unit": "INR",
+    "adjustment_3": "18.40",
+    "adjustment_3_unit": "USD",
+    "total_tax_amount": "134.62",
+    "billing_period_start": "2026-10-26",
+    "billing_period_end": "2026-11-25",
+    "due_date": null
+  },
+  "line_items": [
+    {
+      "line_number": 1,
+      "line_description": "Postpaid plan rental, Plan 599",
+      "classification_code": "PL-599",
+      "quantity": "1",
+      "unit_of_measure": "MONTH",
+      "uom_as_printed": "Month",
+      "unit_value": "599.0000",
+      "line_total": "599.00"
+    },
+    {
+      "line_number": 2,
+      "line_description": "Data beyond plan allowance",
+      "classification_code": "DT-X",
+      "quantity": "2.6",
+      "unit_of_measure": "GB",
+      "uom_as_printed": "GB",
+      "unit_value": "15.0000",
+      "line_total": "39.00"
+    },
+    {
+      "line_number": 3,
+      "line_description": "Local and STD voice beyond plan",
+      "classification_code": "VC-X",
+      "quantity": "143",
+      "unit_of_measure": "MIN",
+      "uom_as_printed": "Min",
+      "unit_value": "0.8000",
+      "line_total": "114.40"
+    },
+    {
+      "line_number": 4,
+      "line_description": "SMS beyond plan",
+      "classification_code": "SMS-X",
+      "quantity": "62",
+      "unit_of_measure": "SMS",
+      "uom_as_printed": "SMS",
+      "unit_value": "0.2500",
+      "line_total": "15.50"
+    },
+    {
+      "line_number": 5,
+      "line_description": "Caller tune subscription",
+      "classification_code": "CT-1",
+      "quantity": "1",
+      "unit_of_measure": "MONTH",
+      "uom_as_printed": "Month",
+      "unit_value": "30.0000",
+      "line_total": "30.00"
+    },
+    {
+      "line_number": 6,
+      "line_description": "Loyalty credit",
+      "classification_code": "CR-LOY",
+      "quantity": null,
+      "unit_of_measure": null,
+      "uom_as_printed": null,
+      "unit_value": null,
+      "line_total": "-50.00"
+    }
+  ],
+  "is_arithmetic_valid": true,
+  "needs_review": false,
+  "review_reasons": [],
+  "confidence": {
+    "header.document_number": "0.850",
+    "header.document_date": "0.850",
+    "header.issuer_name": "0.850",
+    "header.issuer_id": "0.850",
+    "header.recipient_name": "0.850",
+    "header.recipient_id": "0.850",
+    "header.base_unit": "0.850",
+    "header.billing_period_start": "0.850",
+    "header.billing_period_end": "0.850",
+    "header.declared_total": "1.000",
+    "header.adjustment_1": "1.000",
+    "header.adjustment_2": "1.000",
+    "header.adjustment_3": "0.850",
+    "header.total_tax_amount": "1.000",
+    "line_items[1].quantity": "1.000",
+    "line_items[1].uom_as_printed": "0.850",
+    "line_items[1].unit_of_measure": "0.850",
+    "line_items[1].line_total": "1.000",
+    "line_items[1].line_description": "0.850",
+    "line_items[1].classification_code": "0.850",
+    "line_items[1].unit_value": "1.000",
+    "line_items[2].quantity": "1.000",
+    "line_items[2].uom_as_printed": "0.850",
+    "line_items[2].unit_of_measure": "0.850",
+    "line_items[2].line_total": "1.000",
+    "line_items[2].line_description": "0.850",
+    "line_items[2].classification_code": "0.850",
+    "line_items[2].unit_value": "1.000",
+    "line_items[3].quantity": "1.000",
+    "line_items[3].uom_as_printed": "0.850",
+    "line_items[3].unit_of_measure": "0.850",
+    "line_items[3].line_total": "1.000",
+    "line_items[3].line_description": "0.850",
+    "line_items[3].classification_code": "0.850",
+    "line_items[3].unit_value": "1.000",
+    "line_items[4].quantity": "1.000",
+    "line_items[4].uom_as_printed": "0.850",
+    "line_items[4].unit_of_measure": "0.850",
+    "line_items[4].line_total": "1.000",
+    "line_items[4].line_description": "0.850",
+    "line_items[4].classification_code": "0.850",
+    "line_items[4].unit_value": "1.000",
+    "line_items[5].quantity": "1.000",
+    "line_items[5].uom_as_printed": "0.850",
+    "line_items[5].unit_of_measure": "0.850",
+    "line_items[5].line_total": "1.000",
+    "line_items[5].line_description": "0.850",
+    "line_items[5].classification_code": "0.850",
+    "line_items[5].unit_value": "1.000",
+    "line_items[6].line_total": "1.000",
+    "line_items[6].line_description": "0.850",
+    "line_items[6].classification_code": "0.850"
+  },
+  "provenance": {
+    "header.document_number": {
+      "page": 1,
+      "bbox": [
+        0.8142,
+        0.0663,
+        0.9429,
+        0.0761
+      ],
+      "text_span": "BWM-2611-0093321",
+      "extractor": "heuristic"
+    },
+    "header.document_date": {
+      "page": 1,
+      "bbox": [
+        0.8623,
+        0.0797,
+        0.9429,
+        0.0896
+      ],
+      "text_span": "26-Nov-2026",
+      "extractor": "heuristic"
+    },
+    "header.issuer_name": {
+      "page": 1,
+      "bbox": [
+        0.0571,
+        0.0665,
+        0.22,
+        0.076
+      ],
+      "text_span": "Brightwave Mobile Pvt. Ltd.",
+      "extractor": "heuristic"
+    },
+    "header.issuer_id": {
+      "page": 1,
+      "bbox": [
+        0.1019,
+        0.0935,
+        0.2274,
+        0.103
+      ],
+      "text_span": "29AAHCB7305D1ZV",
+      "extractor": "heuristic"
+    },
+    "header.recipient_name": {
+      "page": 1,
+      "bbox": [
+        0.0571,
+        0.142,
+        0.1602,
+        0.1519
+      ],
+      "text_span": "Ms. Ananya Rao",
+      "extractor": "heuristic"
+    },
+    "header.recipient_id": {
+      "page": 1,
+      "bbox": [
+        0.2517,
+        0.142,
+        0.333,
+        0.1519
+      ],
+      "text_span": "BW-4471902",
+      "extractor": "heuristic"
+    },
+    "header.base_unit": {
+      "page": 1,
+      "bbox": [
+        0.9188,
+        0.1067,
+        0.9429,
+        0.1165
+      ],
+      "text_span": "INR",
+      "extractor": "heuristic"
+    },
+    "header.billing_period_start": {
+      "page": 1,
+      "bbox": [
+        0.7654,
+        0.0932,
+        0.8429,
+        0.1031
+      ],
+      "text_span": "26-Oct-2026",
+      "extractor": "heuristic"
+    },
+    "header.billing_period_end": {
+      "page": 1,
+      "bbox": [
+        0.8623,
+        0.0932,
+        0.9429,
+        0.1031
+      ],
+      "text_span": "25-Nov-2026",
+      "extractor": "heuristic"
+    },
+    "header.declared_total": {
+      "page": 1,
+      "bbox": [
+        0.8861,
+        0.4546,
+        0.9333,
+        0.4656
+      ],
+      "text_span": "882.52",
+      "extractor": "heuristic"
+    },
+    "header.adjustment_1": {
+      "page": 1,
+      "bbox": [
+        0.8902,
+        0.38,
+        0.9333,
+        0.3899
+      ],
+      "text_span": "420.00",
+      "extractor": "heuristic"
+    },
+    "header.adjustment_2": {
+      "page": 1,
+      "bbox": [
+        0.8808,
+        0.3988,
+        0.9333,
+        0.4088
+      ],
+      "text_span": "(420.00)",
+      "extractor": "heuristic"
+    },
+    "header.adjustment_3": {
+      "page": 1,
+      "bbox": [
+        0.4288,
+        0.4969,
+        0.4624,
+        0.5055
+      ],
+      "text_span": "18.40,",
+      "extractor": "heuristic"
+    },
+    "header.total_tax_amount": {
+      "page": 1,
+      "bbox": [
+        0.8902,
+        0.4365,
+        0.9333,
+        0.4465
+      ],
+      "text_span": "134.62",
+      "extractor": "heuristic"
+    },
+    "line_items[1].quantity": {
+      "page": 1,
+      "bbox": [
+        0.6026,
+        0.2361,
+        0.6095,
+        0.2449
+      ],
+      "text_span": "1",
+      "extractor": "heuristic"
+    },
+    "line_items[1].uom_as_printed": {
+      "page": 1,
+      "bbox": [
+        0.619,
+        0.2361,
+        0.6536,
+        0.2449
+      ],
+      "text_span": "Month",
+      "extractor": "heuristic"
+    },
+    "line_items[1].unit_of_measure": {
+      "page": 1,
+      "bbox": [
+        0.619,
+        0.2361,
+        0.6536,
+        0.2449
+      ],
+      "text_span": "Month",
+      "extractor": "heuristic"
+    },
+    "line_items[1].line_total": {
+      "page": 1,
+      "bbox": [
+        0.8953,
+        0.2361,
+        0.9333,
+        0.2449
+      ],
+      "text_span": "599.00",
+      "extractor": "heuristic"
+    },
+    "line_items[1].line_description": {
+      "page": 1,
+      "bbox": [
+        0.1,
+        0.2361,
+        0.2658,
+        0.2449
+      ],
+      "text_span": "Postpaid plan rental, Plan 599",
+      "extractor": "heuristic"
+    },
+    "line_items[1].classification_code": {
+      "page": 1,
+      "bbox": [
+        0.4667,
+        0.2361,
+        0.5067,
+        0.2449
+      ],
+      "text_span": "PL-599",
+      "extractor": "heuristic"
+    },
+    "line_items[1].unit_value": {
+      "page": 1,
+      "bbox": [
+        0.7101,
+        0.2361,
+        0.7619,
+        0.2449
+      ],
+      "text_span": "599.0000",
+      "extractor": "heuristic"
+    },
+    "line_items[2].quantity": {
+      "page": 1,
+      "bbox": [
+        0.5922,
+        0.2597,
+        0.6095,
+        0.2685
+      ],
+      "text_span": "2.6",
+      "extractor": "heuristic"
+    },
+    "line_items[2].uom_as_printed": {
+      "page": 1,
+      "bbox": [
+        0.619,
+        0.2597,
+        0.637,
+        0.2685
+      ],
+      "text_span": "GB",
+      "extractor": "heuristic"
+    },
+    "line_items[2].unit_of_measure": {
+      "page": 1,
+      "bbox": [
+        0.619,
+        0.2597,
+        0.637,
+        0.2685
+      ],
+      "text_span": "GB",
+      "extractor": "heuristic"
+    },
+    "line_items[2].line_total": {
+      "page": 1,
+      "bbox": [
+        0.9022,
+        0.2597,
+        0.9333,
+        0.2685
+      ],
+      "text_span": "39.00",
+      "extractor": "heuristic"
+    },
+    "line_items[2].line_description": {
+      "page": 1,
+      "bbox": [
+        0.1,
+        0.2597,
+        0.2562,
+        0.2685
+      ],
+      "text_span": "Data beyond plan allowance",
+      "extractor": "heuristic"
+    },
+    "line_items[2].classification_code": {
+      "page": 1,
+      "bbox": [
+        0.4667,
+        0.2597,
+        0.4957,
+        0.2685
+      ],
+      "text_span": "DT-X",
+      "extractor": "heuristic"
+    },
+    "line_items[2].unit_value": {
+      "page": 1,
+      "bbox": [
+        0.717,
+        0.2597,
+        0.7619,
+        0.2685
+      ],
+      "text_span": "15.0000",
+      "extractor": "heuristic"
+    },
+    "line_items[3].quantity": {
+      "page": 1,
+      "bbox": [
+        0.5888,
+        0.2833,
+        0.6095,
+        0.2921
+      ],
+      "text_span": "143",
+      "extractor": "heuristic"
+    },
+    "line_items[3].uom_as_printed": {
+      "page": 1,
+      "bbox": [
+        0.619,
+        0.2833,
+        0.6391,
+        0.2921
+      ],
+      "text_span": "Min",
+      "extractor": "heuristic"
+    },
+    "line_items[3].unit_of_measure": {
+      "page": 1,
+      "bbox": [
+        0.619,
+        0.2833,
+        0.6391,
+        0.2921
+      ],
+      "text_span": "Min",
+      "extractor": "heuristic"
+    },
+    "line_items[3].line_total": {
+      "page": 1,
+      "bbox": [
+        0.8953,
+        0.2833,
+        0.9333,
+        0.2921
+      ],
+      "text_span": "114.40",
+      "extractor": "heuristic"
+    },
+    "line_items[3].line_description": {
+      "page": 1,
+      "bbox": [
+        0.1,
+        0.2833,
+        0.2859,
+        0.2921
+      ],
+      "text_span": "Local and STD voice beyond plan",
+      "extractor": "heuristic"
+    },
+    "line_items[3].classification_code": {
+      "page": 1,
+      "bbox": [
+        0.4667,
+        0.2833,
+        0.4964,
+        0.2921
+      ],
+      "text_span": "VC-X",
+      "extractor": "heuristic"
+    },
+    "line_items[3].unit_value": {
+      "page": 1,
+      "bbox": [
+        0.7239,
+        0.2833,
+        0.7619,
+        0.2921
+      ],
+      "text_span": "0.8000",
+      "extractor": "heuristic"
+    },
+    "line_items[4].quantity": {
+      "page": 1,
+      "bbox": [
+        0.5957,
+        0.3068,
+        0.6095,
+        0.3156
+      ],
+      "text_span": "62",
+      "extractor": "heuristic"
+    },
+    "line_items[4].uom_as_printed": {
+      "page": 1,
+      "bbox": [
+        0.619,
+        0.3068,
+        0.646,
+        0.3156
+      ],
+      "text_span": "SMS",
+      "extractor": "heuristic"
+    },
+    "line_items[4].unit_of_measure": {
+      "page": 1,
+      "bbox": [
+        0.619,
+        0.3068,
+        0.646,
+        0.3156
+      ],
+      "text_span": "SMS",
+      "extractor": "heuristic"
+    },
+    "line_items[4].line_total": {
+      "page": 1,
+      "bbox": [
+        0.9022,
+        0.3068,
+        0.9333,
+        0.3156
+      ],
+      "text_span": "15.50",
+      "extractor": "heuristic"
+    },
+    "line_items[4].line_description": {
+      "page": 1,
+      "bbox": [
+        0.1,
+        0.3068,
+        0.1981,
+        0.3156
+      ],
+      "text_span": "SMS beyond plan",
+      "extractor": "heuristic"
+    },
+    "line_items[4].classification_code": {
+      "page": 1,
+      "bbox": [
+        0.4667,
+        0.3068,
+        0.506,
+        0.3156
+      ],
+      "text_span": "SMS-X",
+      "extractor": "heuristic"
+    },
+    "line_items[4].unit_value": {
+      "page": 1,
+      "bbox": [
+        0.7239,
+        0.3068,
+        0.7619,
+        0.3156
+      ],
+      "text_span": "0.2500",
+      "extractor": "heuristic"
+    },
+    "line_items[5].quantity": {
+      "page": 1,
+      "bbox": [
+        0.6026,
+        0.3304,
+        0.6095,
+        0.3392
+      ],
+      "text_span": "1",
+      "extractor": "heuristic"
+    },
+    "line_items[5].uom_as_printed": {
+      "page": 1,
+      "bbox": [
+        0.619,
+        0.3304,
+        0.6536,
+        0.3392
+      ],
+      "text_span": "Month",
+      "extractor": "heuristic"
+    },
+    "line_items[5].unit_of_measure": {
+      "page": 1,
+      "bbox": [
+        0.619,
+        0.3304,
+        0.6536,
+        0.3392
+      ],
+      "text_span": "Month",
+      "extractor": "heuristic"
+    },
+    "line_items[5].line_total": {
+      "page": 1,
+      "bbox": [
+        0.9022,
+        0.3304,
+        0.9333,
+        0.3392
+      ],
+      "text_span": "30.00",
+      "extractor": "heuristic"
+    },
+    "line_items[5].line_description": {
+      "page": 1,
+      "bbox": [
+        0.1,
+        0.3304,
+        0.2299,
+        0.3392
+      ],
+      "text_span": "Caller tune subscription",
+      "extractor": "heuristic"
+    },
+    "line_items[5].classification_code": {
+      "page": 1,
+      "bbox": [
+        0.4667,
+        0.3304,
+        0.4943,
+        0.3392
+      ],
+      "text_span": "CT-1",
+      "extractor": "heuristic"
+    },
+    "line_items[5].unit_value": {
+      "page": 1,
+      "bbox": [
+        0.717,
+        0.3304,
+        0.7619,
+        0.3392
+      ],
+      "text_span": "30.0000",
+      "extractor": "heuristic"
+    },
+    "line_items[6].line_total": {
+      "page": 1,
+      "bbox": [
+        0.894,
+        0.354,
+        0.9333,
+        0.3628
+      ],
+      "text_span": "(50.00)",
+      "extractor": "heuristic"
+    },
+    "line_items[6].line_description": {
+      "page": 1,
+      "bbox": [
+        0.1,
+        0.354,
+        0.1732,
+        0.3628
+      ],
+      "text_span": "Loyalty credit",
+      "extractor": "heuristic"
+    },
+    "line_items[6].classification_code": {
+      "page": 1,
+      "bbox": [
+        0.4667,
+        0.354,
+        0.5136,
+        0.3628
+      ],
+      "text_span": "CR-LOY",
+      "extractor": "heuristic"
+    }
+  },
+  "reconciliation": {
+    "is_valid": true,
+    "tolerance": "0.01",
+    "components": {
+      "line_items": {
+        "value": "747.90",
+        "unit": "INR",
+        "counted": true,
+        "count": 6
+      },
+      "adjustment_1": {
+        "value": "420.00",
+        "unit": "INR",
+        "counted": true
+      },
+      "adjustment_2": {
+        "value": "-420.00",
+        "unit": "INR",
+        "counted": true
+      },
+      "total_tax_amount": {
+        "value": "134.62",
+        "unit": "INR",
+        "counted": true
+      },
+      "adjustment_3": {
+        "value": "18.40",
+        "unit": "USD",
+        "counted": false,
+        "note": "not in the base currency"
+      }
+    },
+    "expected_total": "882.52",
+    "declared_total": "882.52",
+    "diff": "0.00",
+    "checks": [
+      {
+        "name": "line[1]",
+        "passed": true,
+        "expected": "599.0000",
+        "actual": "599.00",
+        "diff": "0.0000",
+        "note": null
+      },
+      {
+        "name": "line[2]",
+        "passed": true,
+        "expected": "39.00000",
+        "actual": "39.00",
+        "diff": "0.00000",
+        "note": null
+      },
+      {
+        "name": "line[3]",
+        "passed": true,
+        "expected": "114.4000",
+        "actual": "114.40",
+        "diff": "0.0000",
+        "note": null
+      },
+      {
+        "name": "line[4]",
+        "passed": true,
+        "expected": "15.5000",
+        "actual": "15.50",
+        "diff": "0.0000",
+        "note": null
+      },
+      {
+        "name": "line[5]",
+        "passed": true,
+        "expected": "30.0000",
+        "actual": "30.00",
+        "diff": "0.0000",
+        "note": null
+      },
+      {
+        "name": "subtotal_lines_1_to_6",
+        "passed": true,
+        "expected": "747.90",
+        "actual": "747.90",
+        "diff": "0.00",
+        "note": null
+      },
+      {
+        "name": "tax_rate[0]",
+        "passed": true,
+        "expected": "134.622",
+        "actual": "134.62",
+        "diff": "-0.002",
+        "note": "18% of 747.90"
+      },
+      {
+        "name": "amount_due",
+        "passed": true,
+        "expected": "882.52",
+        "actual": "882.52",
+        "diff": "0.00",
+        "note": null
+      }
+    ]
+  },
+  "adjustment_3_in_amount_due": false,
+  "extractors_used": [
+    "heuristic"
+  ],
+  "model_check": null,
+  "notes": []
+}

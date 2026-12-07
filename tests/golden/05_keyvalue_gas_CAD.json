@@ -1,0 +1,28 @@
+{
+  "_source": "Written by hand from the printed bill, not from the service's output. The bill's own figures do not add up (163.81 vs 187.81 printed): values are as printed and is_arithmetic_valid must be false.",
+  "header": {
+    "document_number": "GB-2026-11-558810",
+    "document_date": "2026-11-25",
+    "issuer_name": "Gaz Boreal Inc.",
+    "issuer_id": "1176034419",
+    "recipient_name": "M. Louis Tremblay",
+    "recipient_id": "5530-2217",
+    "base_unit": "CAD",
+    "declared_total": "187.81",
+    "adjustment_1": "96.40",
+    "adjustment_1_unit": "CAD",
+    "adjustment_2": "-96.40",
+    "adjustment_2_unit": "CAD",
+    "adjustment_3": "0",
+    "adjustment_3_unit": "CAD",
+    "total_tax_amount": "21.33"
+  },
+  "line_items": [
+    {"line_number": 1, "line_description": "Gaz naturel / Natural gas", "classification_code": "GN-R1", "quantity": "182", "unit_of_measure": "M3", "uom_as_printed": "m3", "unit_value": "0.4650", "line_total": "84.63"},
+    {"line_number": 2, "line_description": "Frais de distribution / Distribution charge", "classification_code": "DIST", "quantity": "182", "unit_of_measure": "M3", "uom_as_printed": "m3", "unit_value": "0.1820", "line_total": "33.12"},
+    {"line_number": 3, "line_description": "Frais de transport / Transport charge", "classification_code": "TRP", "quantity": "182", "unit_of_measure": "M3", "uom_as_printed": "m3", "unit_value": "0.0930", "line_total": "16.93"},
+    {"line_number": 4, "line_description": "Frais fixes mensuels / Monthly fixed charge", "classification_code": "FIX", "quantity": "1", "unit_of_measure": "MONTH", "uom_as_printed": "Month", "unit_value": "19.8000", "line_total": "19.80"},
+    {"line_number": 5, "line_description": "Credit d'equilibre budgetaire / Budget-plan credit", "classification_code": "CR-EQ", "quantity": null, "unit_of_measure": null, "uom_as_printed": null, "unit_value": null, "line_total": "-12.00"}
+  ],
+  "is_arithmetic_valid": false
+}

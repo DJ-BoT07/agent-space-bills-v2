@@ -1,0 +1,1017 @@
+{
+  "document": "02_borderless_electricity_EUR",
+  "source_file": "02_borderless_electricity_EUR.pdf",
+  "header": {
+    "document_number": "SRA-2026-1129-7741",
+    "document_date": "2026-11-24",
+    "issuer_name": "Stadtwerke Rheinaue AG",
+    "issuer_id": "DE301477219",
+    "recipient_name": "Herr Jonas Albrecht",
+    "recipient_id": "40-558201",
+    "base_unit": "EUR",
+    "declared_total": "691.10",
+    "adjustment_1": "12.40",
+    "adjustment_1_unit": "EUR",
+    "adjustment_2": "-255.00",
+    "adjustment_2_unit": "EUR",
+    "adjustment_3": "0",
+    "adjustment_3_unit": "EUR",
+    "total_tax_amount": "149.08",
+    "billing_period_start": "2026-08-01",
+    "billing_period_end": "2026-10-31",
+    "due_date": "2026-12-08"
+  },
+  "line_items": [
+    {
+      "line_number": 1,
+      "line_description": "Grundpreis / Base fee",
+      "classification_code": "GP-S",
+      "quantity": "3",
+      "unit_of_measure": "MONTH",
+      "uom_as_printed": "Monat",
+      "unit_value": "11.9000",
+      "line_total": "35.70"
+    },
+    {
+      "line_number": 2,
+      "line_description": "Arbeitspreis Hochtarif / Energy, high-rate hours",
+      "classification_code": "AP-HT",
+      "quantity": "1287",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.3125",
+      "line_total": "402.19"
+    },
+    {
+      "line_number": 3,
+      "line_description": "Arbeitspreis Niedertarif / Energy, low-rate hours",
+      "classification_code": "AP-NT",
+      "quantity": "410",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.2640",
+      "line_total": "108.24"
+    },
+    {
+      "line_number": 4,
+      "line_description": "Netzentgelt Verteilnetz inkl. Entgelt fuer Abrechnung und Messung, Netzebene 6 / Network fee, billing and metering included",
+      "classification_code": "NE-6",
+      "quantity": "1697",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.0812",
+      "line_total": "137.80"
+    },
+    {
+      "line_number": 5,
+      "line_description": "Messstellenbetrieb / Metering operation, pooled",
+      "classification_code": null,
+      "quantity": "3",
+      "unit_of_measure": "MONTH",
+      "uom_as_printed": "Monat",
+      "unit_value": "1.8500",
+      "line_total": "5.55"
+    },
+    {
+      "line_number": 6,
+      "line_description": "Konzessionsabgabe / Concession fee",
+      "classification_code": "KA",
+      "quantity": "1697",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.0199",
+      "line_total": "33.77"
+    },
+    {
+      "line_number": 7,
+      "line_description": "Umlagen nach gesetzlicher Regelung / Statutory levies",
+      "classification_code": "UML",
+      "quantity": "1697",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.0450",
+      "line_total": "76.37"
+    },
+    {
+      "line_number": 8,
+      "line_description": "Gutschrift Treuebonus / Loyalty credit",
+      "classification_code": "GS-TB",
+      "quantity": null,
+      "unit_of_measure": null,
+      "uom_as_printed": null,
+      "unit_value": null,
+      "line_total": "-15.00"
+    }
+  ],
+  "is_arithmetic_valid": true,
+  "needs_review": false,
+  "review_reasons": [],
+  "confidence": {
+    "header.document_number": "0.850",
+    "header.document_date": "0.850",
+    "header.issuer_name": "0.850",
+    "header.issuer_id": "0.850",
+    "header.recipient_name": "0.850",
+    "header.recipient_id": "0.850",
+    "header.base_unit": "0.850",
+    "header.billing_period_start": "0.850",
+    "header.billing_period_end": "0.850",
+    "header.due_date": "0.850",
+    "header.declared_total": "1.000",
+    "header.adjustment_1": "1.000",
+    "header.adjustment_2": "1.000",
+    "header.total_tax_amount": "1.000",
+    "line_items[1].quantity": "1.000",
+    "line_items[1].uom_as_printed": "0.850",
+    "line_items[1].unit_of_measure": "0.850",
+    "line_items[1].line_total": "1.000",
+    "line_items[1].line_description": "0.850",
+    "line_items[1].classification_code": "0.850",
+    "line_items[1].unit_value": "1.000",
+    "line_items[2].quantity": "1.000",
+    "line_items[2].uom_as_printed": "0.850",
+    "line_items[2].unit_of_measure": "0.850",
+    "line_items[2].line_total": "1.000",
+    "line_items[2].line_description": "0.850",
+    "line_items[2].classification_code": "0.850",
+    "line_items[2].unit_value": "1.000",
+    "line_items[3].quantity": "1.000",
+    "line_items[3].uom_as_printed": "0.850",
+    "line_items[3].unit_of_measure": "0.850",
+    "line_items[3].line_total": "1.000",
+    "line_items[3].line_description": "0.850",
+    "line_items[3].classification_code": "0.850",
+    "line_items[3].unit_value": "1.000",
+    "line_items[4].quantity": "1.000",
+    "line_items[4].uom_as_printed": "0.850",
+    "line_items[4].unit_of_measure": "0.850",
+    "line_items[4].line_total": "1.000",
+    "line_items[4].line_description": "0.850",
+    "line_items[4].classification_code": "0.850",
+    "line_items[4].unit_value": "1.000",
+    "line_items[5].quantity": "1.000",
+    "line_items[5].uom_as_printed": "0.850",
+    "line_items[5].unit_of_measure": "0.850",
+    "line_items[5].line_total": "1.000",
+    "line_items[5].line_description": "0.850",
+    "line_items[5].unit_value": "1.000",
+    "line_items[6].quantity": "1.000",
+    "line_items[6].uom_as_printed": "0.850",
+    "line_items[6].unit_of_measure": "0.850",
+    "line_items[6].line_total": "1.000",
+    "line_items[6].line_description": "0.850",
+    "line_items[6].classification_code": "0.850",
+    "line_items[6].unit_value": "1.000",
+    "line_items[7].quantity": "1.000",
+    "line_items[7].uom_as_printed": "0.850",
+    "line_items[7].unit_of_measure": "0.850",
+    "line_items[7].line_total": "1.000",
+    "line_items[7].line_description": "0.850",
+    "line_items[7].classification_code": "0.850",
+    "line_items[7].unit_value": "1.000",
+    "line_items[8].line_total": "1.000",
+    "line_items[8].line_description": "0.850",
+    "line_items[8].classification_code": "0.850"
+  },
+  "provenance": {
+    "header.document_number": {
+      "page": 1,
+      "bbox": [
+        0.7429,
+        0.1268,
+        0.8801,
+        0.1367
+      ],
+      "text_span": "SRA-2026-1129-7741",
+      "extractor": "heuristic"
+    },
+    "header.document_date": {
+      "page": 1,
+      "bbox": [
+        0.7429,
+        0.1412,
+        0.8135,
+        0.1512
+      ],
+      "text_span": "24.11.2026",
+      "extractor": "heuristic"
+    },
+    "header.issuer_name": {
+      "page": 1,
+      "bbox": [
+        0.0667,
+        0.0733,
+        0.2183,
+        0.0828
+      ],
+      "text_span": "Stadtwerke Rheinaue AG",
+      "extractor": "heuristic"
+    },
+    "header.issuer_id": {
+      "page": 1,
+      "bbox": [
+        0.1264,
+        0.0867,
+        0.2123,
+        0.0962
+      ],
+      "text_span": "DE301477219",
+      "extractor": "heuristic"
+    },
+    "header.recipient_name": {
+      "page": 1,
+      "bbox": [
+        0.0667,
+        0.1268,
+        0.1914,
+        0.1367
+      ],
+      "text_span": "Herr Jonas Albrecht",
+      "extractor": "heuristic"
+    },
+    "header.recipient_id": {
+      "page": 1,
+      "bbox": [
+        0.1427,
+        0.1412,
+        0.2102,
+        0.1512
+      ],
+      "text_span": "40-558201",
+      "extractor": "heuristic"
+    },
+    "header.base_unit": {
+      "page": 1,
+      "bbox": [
+        0.7429,
+        0.1702,
+        0.7726,
+        0.1802
+      ],
+      "text_span": "EUR",
+      "extractor": "heuristic"
+    },
+    "header.billing_period_start": {
+      "page": 1,
+      "bbox": [
+        0.7429,
+        0.1557,
+        0.8135,
+        0.1657
+      ],
+      "text_span": "01.08.2026",
+      "extractor": "heuristic"
+    },
+    "header.billing_period_end": {
+      "page": 1,
+      "bbox": [
+        0.8393,
+        0.1557,
+        0.91,
+        0.1657
+      ],
+      "text_span": "31.10.2026",
+      "extractor": "heuristic"
+    },
+    "header.due_date": {
+      "page": 1,
+      "bbox": [
+        0.3064,
+        0.6011,
+        0.3721,
+        0.6099
+      ],
+      "text_span": "08.12.2026",
+      "extractor": "heuristic"
+    },
+    "header.declared_total": {
+      "page": 1,
+      "bbox": [
+        0.8966,
+        0.5632,
+        0.9429,
+        0.5739
+      ],
+      "text_span": "691,10",
+      "extractor": "heuristic"
+    },
+    "header.adjustment_1": {
+      "page": 1,
+      "bbox": [
+        0.9084,
+        0.4993,
+        0.9429,
+        0.5091
+      ],
+      "text_span": "12,40",
+      "extractor": "heuristic"
+    },
+    "header.adjustment_2": {
+      "page": 1,
+      "bbox": [
+        0.8916,
+        0.5155,
+        0.9429,
+        0.5252
+      ],
+      "text_span": "(255,00)",
+      "extractor": "heuristic"
+    },
+    "header.total_tax_amount": {
+      "page": 1,
+      "bbox": [
+        0.9007,
+        0.5478,
+        0.9429,
+        0.5576
+      ],
+      "text_span": "149,08",
+      "extractor": "heuristic"
+    },
+    "line_items[1].quantity": {
+      "page": 1,
+      "bbox": [
+        0.7071,
+        0.2924,
+        0.7143,
+        0.3016
+      ],
+      "text_span": "3",
+      "extractor": "heuristic"
+    },
+    "line_items[1].uom_as_printed": {
+      "page": 1,
+      "bbox": [
+        0.7238,
+        0.2924,
+        0.7598,
+        0.3016
+      ],
+      "text_span": "Monat",
+      "extractor": "heuristic"
+    },
+    "line_items[1].unit_of_measure": {
+      "page": 1,
+      "bbox": [
+        0.7238,
+        0.2924,
+        0.7598,
+        0.3016
+      ],
+      "text_span": "Monat",
+      "extractor": "heuristic"
+    },
+    "line_items[1].line_total": {
+      "page": 1,
+      "bbox": [
+        0.9105,
+        0.2924,
+        0.9429,
+        0.3016
+      ],
+      "text_span": "35,70",
+      "extractor": "heuristic"
+    },
+    "line_items[1].line_description": {
+      "page": 1,
+      "bbox": [
+        0.1143,
+        0.2924,
+        0.2401,
+        0.3016
+      ],
+      "text_span": "Grundpreis / Base fee",
+      "extractor": "heuristic"
+    },
+    "line_items[1].classification_code": {
+      "page": 1,
+      "bbox": [
+        0.581,
+        0.2924,
+        0.6126,
+        0.3016
+      ],
+      "text_span": "GP-S",
+      "extractor": "heuristic"
+    },
+    "line_items[1].unit_value": {
+      "page": 1,
+      "bbox": [
+        0.8009,
+        0.2924,
+        0.8476,
+        0.3016
+      ],
+      "text_span": "11,9000",
+      "extractor": "heuristic"
+    },
+    "line_items[2].quantity": {
+      "page": 1,
+      "bbox": [
+        0.6819,
+        0.316,
+        0.7143,
+        0.3251
+      ],
+      "text_span": "1.287",
+      "extractor": "heuristic"
+    },
+    "line_items[2].uom_as_printed": {
+      "page": 1,
+      "bbox": [
+        0.7238,
+        0.316,
+        0.7497,
+        0.3251
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[2].unit_of_measure": {
+      "page": 1,
+      "bbox": [
+        0.7238,
+        0.316,
+        0.7497,
+        0.3251
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[2].line_total": {
+      "page": 1,
+      "bbox": [
+        0.9033,
+        0.316,
+        0.9429,
+        0.3251
+      ],
+      "text_span": "402,19",
+      "extractor": "heuristic"
+    },
+    "line_items[2].line_description": {
+      "page": 1,
+      "bbox": [
+        0.1143,
+        0.316,
+        0.3839,
+        0.3251
+      ],
+      "text_span": "Arbeitspreis Hochtarif / Energy, high-rate hours",
+      "extractor": "heuristic"
+    },
+    "line_items[2].classification_code": {
+      "page": 1,
+      "bbox": [
+        0.581,
+        0.316,
+        0.6198,
+        0.3251
+      ],
+      "text_span": "AP-HT",
+      "extractor": "heuristic"
+    },
+    "line_items[2].unit_value": {
+      "page": 1,
+      "bbox": [
+        0.8081,
+        0.316,
+        0.8476,
+        0.3251
+      ],
+      "text_span": "0,3125",
+      "extractor": "heuristic"
+    },
+    "line_items[3].quantity": {
+      "page": 1,
+      "bbox": [
+        0.6927,
+        0.3395,
+        0.7143,
+        0.3487
+      ],
+      "text_span": "410",
+      "extractor": "heuristic"
+    },
+    "line_items[3].uom_as_printed": {
+      "page": 1,
+      "bbox": [
+        0.7238,
+        0.3395,
+        0.7497,
+        0.3487
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[3].unit_of_measure": {
+      "page": 1,
+      "bbox": [
+        0.7238,
+        0.3395,
+        0.7497,
+        0.3487
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[3].line_total": {
+      "page": 1,
+      "bbox": [
+        0.9033,
+        0.3395,
+        0.9429,
+        0.3487
+      ],
+      "text_span": "108,24",
+      "extractor": "heuristic"
+    },
+    "line_items[3].line_description": {
+      "page": 1,
+      "bbox": [
+        0.1143,
+        0.3395,
+        0.3867,
+        0.3487
+      ],
+      "text_span": "Arbeitspreis Niedertarif / Energy, low-rate hours",
+      "extractor": "heuristic"
+    },
+    "line_items[3].classification_code": {
+      "page": 1,
+      "bbox": [
+        0.581,
+        0.3395,
+        0.6198,
+        0.3487
+      ],
+      "text_span": "AP-NT",
+      "extractor": "heuristic"
+    },
+    "line_items[3].unit_value": {
+      "page": 1,
+      "bbox": [
+        0.8081,
+        0.3395,
+        0.8476,
+        0.3487
+      ],
+      "text_span": "0,2640",
+      "extractor": "heuristic"
+    },
+    "line_items[4].quantity": {
+      "page": 1,
+      "bbox": [
+        0.6819,
+        0.3631,
+        0.7143,
+        0.3723
+      ],
+      "text_span": "1.697",
+      "extractor": "heuristic"
+    },
+    "line_items[4].uom_as_printed": {
+      "page": 1,
+      "bbox": [
+        0.7238,
+        0.3631,
+        0.7497,
+        0.3723
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[4].unit_of_measure": {
+      "page": 1,
+      "bbox": [
+        0.7238,
+        0.3631,
+        0.7497,
+        0.3723
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[4].line_total": {
+      "page": 1,
+      "bbox": [
+        0.9033,
+        0.3631,
+        0.9429,
+        0.3723
+      ],
+      "text_span": "137,80",
+      "extractor": "heuristic"
+    },
+    "line_items[4].line_description": {
+      "page": 1,
+      "bbox": [
+        0.1143,
+        0.3631,
+        0.4989,
+        0.3844
+      ],
+      "text_span": "Netzentgelt Verteilnetz inkl. Entgelt fuer Abrechnung und Messung, Netzebene 6 / Network fee, billing and metering included",
+      "extractor": "heuristic"
+    },
+    "line_items[4].classification_code": {
+      "page": 1,
+      "bbox": [
+        0.581,
+        0.3631,
+        0.6104,
+        0.3723
+      ],
+      "text_span": "NE-6",
+      "extractor": "heuristic"
+    },
+    "line_items[4].unit_value": {
+      "page": 1,
+      "bbox": [
+        0.8081,
+        0.3631,
+        0.8476,
+        0.3723
+      ],
+      "text_span": "0,0812",
+      "extractor": "heuristic"
+    },
+    "line_items[5].quantity": {
+      "page": 1,
+      "bbox": [
+        0.7071,
+        0.3988,
+        0.7143,
+        0.408
+      ],
+      "text_span": "3",
+      "extractor": "heuristic"
+    },
+    "line_items[5].uom_as_printed": {
+      "page": 1,
+      "bbox": [
+        0.7238,
+        0.3988,
+        0.7598,
+        0.408
+      ],
+      "text_span": "Monat",
+      "extractor": "heuristic"
+    },
+    "line_items[5].unit_of_measure": {
+      "page": 1,
+      "bbox": [
+        0.7238,
+        0.3988,
+        0.7598,
+        0.408
+      ],
+      "text_span": "Monat",
+      "extractor": "heuristic"
+    },
+    "line_items[5].line_total": {
+      "page": 1,
+      "bbox": [
+        0.9177,
+        0.3988,
+        0.9429,
+        0.408
+      ],
+      "text_span": "5,55",
+      "extractor": "heuristic"
+    },
+    "line_items[5].line_description": {
+      "page": 1,
+      "bbox": [
+        0.1143,
+        0.3988,
+        0.3868,
+        0.408
+      ],
+      "text_span": "Messstellenbetrieb / Metering operation, pooled",
+      "extractor": "heuristic"
+    },
+    "line_items[5].unit_value": {
+      "page": 1,
+      "bbox": [
+        0.8081,
+        0.3988,
+        0.8476,
+        0.408
+      ],
+      "text_span": "1,8500",
+      "extractor": "heuristic"
+    },
+    "line_items[6].quantity": {
+      "page": 1,
+      "bbox": [
+        0.6819,
+        0.4224,
+        0.7143,
+        0.4315
+      ],
+      "text_span": "1.697",
+      "extractor": "heuristic"
+    },
+    "line_items[6].uom_as_printed": {
+      "page": 1,
+      "bbox": [
+        0.7238,
+        0.4224,
+        0.7497,
+        0.4315
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[6].unit_of_measure": {
+      "page": 1,
+      "bbox": [
+        0.7238,
+        0.4224,
+        0.7497,
+        0.4315
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[6].line_total": {
+      "page": 1,
+      "bbox": [
+        0.9105,
+        0.4224,
+        0.9429,
+        0.4315
+      ],
+      "text_span": "33,77",
+      "extractor": "heuristic"
+    },
+    "line_items[6].line_description": {
+      "page": 1,
+      "bbox": [
+        0.1143,
+        0.4224,
+        0.3307,
+        0.4315
+      ],
+      "text_span": "Konzessionsabgabe / Concession fee",
+      "extractor": "heuristic"
+    },
+    "line_items[6].classification_code": {
+      "page": 1,
+      "bbox": [
+        0.581,
+        0.4224,
+        0.5982,
+        0.4315
+      ],
+      "text_span": "KA",
+      "extractor": "heuristic"
+    },
+    "line_items[6].unit_value": {
+      "page": 1,
+      "bbox": [
+        0.8081,
+        0.4224,
+        0.8476,
+        0.4315
+      ],
+      "text_span": "0,0199",
+      "extractor": "heuristic"
+    },
+    "line_items[7].quantity": {
+      "page": 1,
+      "bbox": [
+        0.6819,
+        0.4459,
+        0.7143,
+        0.4551
+      ],
+      "text_span": "1.697",
+      "extractor": "heuristic"
+    },
+    "line_items[7].uom_as_printed": {
+      "page": 1,
+      "bbox": [
+        0.7238,
+        0.4459,
+        0.7497,
+        0.4551
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[7].unit_of_measure": {
+      "page": 1,
+      "bbox": [
+        0.7238,
+        0.4459,
+        0.7497,
+        0.4551
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[7].line_total": {
+      "page": 1,
+      "bbox": [
+        0.9105,
+        0.4459,
+        0.9429,
+        0.4551
+      ],
+      "text_span": "76,37",
+      "extractor": "heuristic"
+    },
+    "line_items[7].line_description": {
+      "page": 1,
+      "bbox": [
+        0.1143,
+        0.4459,
+        0.4285,
+        0.4551
+      ],
+      "text_span": "Umlagen nach gesetzlicher Regelung / Statutory levies",
+      "extractor": "heuristic"
+    },
+    "line_items[7].classification_code": {
+      "page": 1,
+      "bbox": [
+        0.581,
+        0.4459,
+        0.6083,
+        0.4551
+      ],
+      "text_span": "UML",
+      "extractor": "heuristic"
+    },
+    "line_items[7].unit_value": {
+      "page": 1,
+      "bbox": [
+        0.8081,
+        0.4459,
+        0.8476,
+        0.4551
+      ],
+      "text_span": "0,0450",
+      "extractor": "heuristic"
+    },
+    "line_items[8].line_total": {
+      "page": 1,
+      "bbox": [
+        0.9019,
+        0.4695,
+        0.9429,
+        0.4787
+      ],
+      "text_span": "(15,00)",
+      "extractor": "heuristic"
+    },
+    "line_items[8].line_description": {
+      "page": 1,
+      "bbox": [
+        0.1143,
+        0.4695,
+        0.3292,
+        0.4787
+      ],
+      "text_span": "Gutschrift Treuebonus / Loyalty credit",
+      "extractor": "heuristic"
+    },
+    "line_items[8].classification_code": {
+      "page": 1,
+      "bbox": [
+        0.581,
+        0.4695,
+        0.6205,
+        0.4787
+      ],
+      "text_span": "GS-TB",
+      "extractor": "heuristic"
+    }
+  },
+  "reconciliation": {
+    "is_valid": true,
+    "tolerance": "0.01",
+    "components": {
+      "line_items": {
+        "value": "784.62",
+        "unit": "EUR",
+        "counted": true,
+        "count": 8
+      },
+      "adjustment_1": {
+        "value": "12.40",
+        "unit": "EUR",
+        "counted": true
+      },
+      "adjustment_2": {
+        "value": "-255.00",
+        "unit": "EUR",
+        "counted": true
+      },
+      "total_tax_amount": {
+        "value": "149.08",
+        "unit": "EUR",
+        "counted": true
+      },
+      "adjustment_3": {
+        "value": "0",
+        "unit": "EUR",
+        "counted": true,
+        "note": "not printed on the bill"
+      }
+    },
+    "expected_total": "691.10",
+    "declared_total": "691.10",
+    "diff": "0.00",
+    "checks": [
+      {
+        "name": "line[1]",
+        "passed": true,
+        "expected": "35.7000",
+        "actual": "35.70",
+        "diff": "0.0000",
+        "note": null
+      },
+      {
+        "name": "line[2]",
+        "passed": true,
+        "expected": "402.1875",
+        "actual": "402.19",
+        "diff": "0.0025",
+        "note": null
+      },
+      {
+        "name": "line[3]",
+        "passed": true,
+        "expected": "108.2400",
+        "actual": "108.24",
+        "diff": "0.0000",
+        "note": null
+      },
+      {
+        "name": "line[4]",
+        "passed": true,
+        "expected": "137.7964",
+        "actual": "137.80",
+        "diff": "0.0036",
+        "note": null
+      },
+      {
+        "name": "line[5]",
+        "passed": true,
+        "expected": "5.5500",
+        "actual": "5.55",
+        "diff": "0.0000",
+        "note": null
+      },
+      {
+        "name": "line[6]",
+        "passed": true,
+        "expected": "33.7703",
+        "actual": "33.77",
+        "diff": "-0.0003",
+        "note": null
+      },
+      {
+        "name": "line[7]",
+        "passed": true,
+        "expected": "76.3650",
+        "actual": "76.37",
+        "diff": "0.0050",
+        "note": null
+      },
+      {
+        "name": "subtotal_lines_1_to_8",
+        "passed": true,
+        "expected": "784.62",
+        "actual": "784.62",
+        "diff": "0.00",
+        "note": null
+      },
+      {
+        "name": "tax_rate[0]",
+        "passed": true,
+        "expected": "149.0778",
+        "actual": "149.08",
+        "diff": "0.0022",
+        "note": "19% of 784.62"
+      },
+      {
+        "name": "amount_due",
+        "passed": true,
+        "expected": "691.10",
+        "actual": "691.10",
+        "diff": "0.00",
+        "note": null
+      }
+    ]
+  },
+  "adjustment_3_in_amount_due": null,
+  "extractors_used": [
+    "heuristic"
+  ],
+  "model_check": null,
+  "notes": []
+}

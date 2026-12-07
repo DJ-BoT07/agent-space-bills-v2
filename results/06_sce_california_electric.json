@@ -1,0 +1,1491 @@
+{
+  "document": "06_sce_california_electric",
+  "source_file": "06_sce_california_electric.pdf",
+  "header": {
+    "document_number": null,
+    "document_date": "2019-09-12",
+    "issuer_name": "Southern California Edison",
+    "issuer_id": null,
+    "recipient_name": "VALUED CUSTOMER",
+    "recipient_id": "2-00-000-0000",
+    "base_unit": "USD",
+    "declared_total": "451.25",
+    "adjustment_1": "874.60",
+    "adjustment_1_unit": "USD",
+    "adjustment_2": "-874.60",
+    "adjustment_2_unit": "USD",
+    "adjustment_3": "0",
+    "adjustment_3_unit": "USD",
+    "total_tax_amount": "10.67",
+    "billing_period_start": "2019-08-08",
+    "billing_period_end": "2019-09-09",
+    "due_date": "2019-10-01"
+  },
+  "line_items": [
+    {
+      "line_number": 1,
+      "line_description": "On peak",
+      "classification_code": null,
+      "quantity": "422",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.09839",
+      "line_total": "41.52"
+    },
+    {
+      "line_number": 2,
+      "line_description": "Mid peak",
+      "classification_code": null,
+      "quantity": "177",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.09839",
+      "line_total": "17.42"
+    },
+    {
+      "line_number": 3,
+      "line_description": "Off peak",
+      "classification_code": null,
+      "quantity": "1380",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.06482",
+      "line_total": "89.45"
+    },
+    {
+      "line_number": 4,
+      "line_description": "Customer charge",
+      "classification_code": null,
+      "quantity": "32",
+      "unit_of_measure": "DAY",
+      "uom_as_printed": "days",
+      "unit_value": "0.32100",
+      "line_total": "10.27"
+    },
+    {
+      "line_number": 5,
+      "line_description": "3 phase service chg",
+      "classification_code": null,
+      "quantity": "32",
+      "unit_of_measure": "DAY",
+      "uom_as_printed": "days",
+      "unit_value": "0.03100",
+      "line_total": "0.99"
+    },
+    {
+      "line_number": 6,
+      "line_description": "CA Climate Credit",
+      "classification_code": null,
+      "quantity": "1979",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "-0.00306",
+      "line_total": "-6.06"
+    },
+    {
+      "line_number": 7,
+      "line_description": "PCIA",
+      "classification_code": null,
+      "quantity": "1979",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.02359",
+      "line_total": "46.68"
+    },
+    {
+      "line_number": 8,
+      "line_description": "DWR Bond Charge",
+      "classification_code": null,
+      "quantity": "1979",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.00503",
+      "line_total": "9.95"
+    },
+    {
+      "line_number": 9,
+      "line_description": "CTC",
+      "classification_code": null,
+      "quantity": "1979",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.00042",
+      "line_total": "0.83"
+    },
+    {
+      "line_number": 10,
+      "line_description": "Generation Municipal Surcharge",
+      "classification_code": null,
+      "quantity": null,
+      "unit_of_measure": null,
+      "uom_as_printed": null,
+      "unit_value": null,
+      "line_total": "2.44"
+    },
+    {
+      "line_number": 11,
+      "line_description": "Clean Power -Off-Peak Summer",
+      "classification_code": null,
+      "quantity": "1380.94",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.05407",
+      "line_total": "74.67"
+    },
+    {
+      "line_number": 12,
+      "line_description": "Clean Power -Mid-Peak Summer",
+      "classification_code": null,
+      "quantity": "176.66",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.10067",
+      "line_total": "17.78"
+    },
+    {
+      "line_number": 13,
+      "line_description": "Clean Power -On-Peak Summer",
+      "classification_code": null,
+      "quantity": "421.65",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.29232",
+      "line_total": "123.26"
+    },
+    {
+      "line_number": 14,
+      "line_description": "Utility Users Tax",
+      "classification_code": null,
+      "quantity": null,
+      "unit_of_measure": null,
+      "uom_as_printed": null,
+      "unit_value": null,
+      "line_total": "10.79"
+    },
+    {
+      "line_number": 15,
+      "line_description": "Energy Surcharge",
+      "classification_code": null,
+      "quantity": null,
+      "unit_of_measure": null,
+      "uom_as_printed": null,
+      "unit_value": null,
+      "line_total": "0.59"
+    }
+  ],
+  "is_arithmetic_valid": true,
+  "needs_review": true,
+  "review_reasons": [
+    "ledger_section_repeats_another:page3",
+    "unclassified_amount:3-000-0000-01 521 farn st unit a 08/08/1=$224.16",
+    "unclassified_amount:3-000-0000-02 521 farn st unit a 08/08/1=$227.09",
+    "unclassified_amount:=$451.25",
+    "unclassified_amount:on peak 422 kwh x $0.09839 ==$41.52",
+    "unclassified_amount:mid peak 177 kwh x $0.09839 ==$17.42",
+    "unclassified_amount:off peak 1380 kwh x $0.06482 ==$89.45",
+    "unclassified_amount:1979 kwh=$148.39",
+    "unclassified_amount:costs are rounded and include delivery c=$75.77",
+    "unclassified_amount:season or price changes, averages are us=$224.16",
+    "unclassified_amount:·=$26.52",
+    "unclassified_amount:·=$98.20",
+    "unclassified_amount:·=-$0.69",
+    "unclassified_amount:·=$16.88",
+    "unclassified_amount:·=$11.54",
+    "date_order_inferred_month_first:header.document_date",
+    "date_order_inferred_month_first:header.due_date",
+    "missing:document_number",
+    "low_confidence:header.billing_period_end=0.595",
+    "low_confidence:header.billing_period_start=0.595",
+    "low_confidence:header.document_date=0.595",
+    "low_confidence:header.due_date=0.595",
+    "low_confidence:header.recipient_name=0.638"
+  ],
+  "confidence": {
+    "header.document_date": "0.595",
+    "header.issuer_name": "0.850",
+    "header.recipient_name": "0.638",
+    "header.recipient_id": "0.850",
+    "header.base_unit": "0.850",
+    "header.billing_period_start": "0.595",
+    "header.billing_period_end": "0.595",
+    "header.due_date": "0.595",
+    "header.declared_total": "1.000",
+    "header.adjustment_1": "1.000",
+    "header.adjustment_2": "1.000",
+    "header.total_tax_amount": "1.000",
+    "line_items[1].quantity": "1.000",
+    "line_items[1].uom_as_printed": "0.850",
+    "line_items[1].unit_of_measure": "0.850",
+    "line_items[1].line_total": "1.000",
+    "line_items[1].line_description": "0.850",
+    "line_items[1].unit_value": "1.000",
+    "line_items[2].quantity": "1.000",
+    "line_items[2].uom_as_printed": "0.850",
+    "line_items[2].unit_of_measure": "0.850",
+    "line_items[2].line_total": "1.000",
+    "line_items[2].line_description": "0.850",
+    "line_items[2].unit_value": "1.000",
+    "line_items[3].quantity": "1.000",
+    "line_items[3].uom_as_printed": "0.850",
+    "line_items[3].unit_of_measure": "0.850",
+    "line_items[3].line_total": "1.000",
+    "line_items[3].line_description": "0.850",
+    "line_items[3].unit_value": "1.000",
+    "line_items[4].quantity": "1.000",
+    "line_items[4].uom_as_printed": "0.850",
+    "line_items[4].unit_of_measure": "0.850",
+    "line_items[4].line_total": "1.000",
+    "line_items[4].line_description": "0.850",
+    "line_items[4].unit_value": "1.000",
+    "line_items[5].quantity": "1.000",
+    "line_items[5].uom_as_printed": "0.850",
+    "line_items[5].unit_of_measure": "0.850",
+    "line_items[5].line_total": "1.000",
+    "line_items[5].line_description": "0.850",
+    "line_items[5].unit_value": "1.000",
+    "line_items[6].quantity": "1.000",
+    "line_items[6].uom_as_printed": "0.850",
+    "line_items[6].unit_of_measure": "0.850",
+    "line_items[6].line_total": "1.000",
+    "line_items[6].line_description": "0.850",
+    "line_items[6].unit_value": "1.000",
+    "line_items[7].quantity": "1.000",
+    "line_items[7].uom_as_printed": "0.850",
+    "line_items[7].unit_of_measure": "0.850",
+    "line_items[7].line_total": "1.000",
+    "line_items[7].line_description": "0.850",
+    "line_items[7].unit_value": "1.000",
+    "line_items[8].quantity": "1.000",
+    "line_items[8].uom_as_printed": "0.850",
+    "line_items[8].unit_of_measure": "0.850",
+    "line_items[8].line_total": "1.000",
+    "line_items[8].line_description": "0.850",
+    "line_items[8].unit_value": "1.000",
+    "line_items[9].quantity": "1.000",
+    "line_items[9].uom_as_printed": "0.850",
+    "line_items[9].unit_of_measure": "0.850",
+    "line_items[9].line_total": "1.000",
+    "line_items[9].line_description": "0.850",
+    "line_items[9].unit_value": "1.000",
+    "line_items[10].line_total": "1.000",
+    "line_items[10].line_description": "0.850",
+    "line_items[11].quantity": "1.000",
+    "line_items[11].uom_as_printed": "0.850",
+    "line_items[11].unit_of_measure": "0.850",
+    "line_items[11].line_total": "1.000",
+    "line_items[11].line_description": "0.850",
+    "line_items[11].unit_value": "1.000",
+    "line_items[12].quantity": "1.000",
+    "line_items[12].uom_as_printed": "0.850",
+    "line_items[12].unit_of_measure": "0.850",
+    "line_items[12].line_total": "1.000",
+    "line_items[12].line_description": "0.850",
+    "line_items[12].unit_value": "1.000",
+    "line_items[13].quantity": "1.000",
+    "line_items[13].uom_as_printed": "0.850",
+    "line_items[13].unit_of_measure": "0.850",
+    "line_items[13].line_total": "1.000",
+    "line_items[13].line_description": "0.850",
+    "line_items[13].unit_value": "1.000",
+    "line_items[14].line_total": "1.000",
+    "line_items[14].line_description": "0.850",
+    "line_items[15].line_total": "1.000",
+    "line_items[15].line_description": "0.850"
+  },
+  "provenance": {
+    "header.document_date": {
+      "page": 1,
+      "bbox": [
+        0.2941,
+        0.1541,
+        0.3513,
+        0.1655
+      ],
+      "text_span": "09/12/19",
+      "extractor": "heuristic"
+    },
+    "header.issuer_name": {
+      "page": 1,
+      "bbox": [
+        0.6583,
+        0.6997,
+        0.7975,
+        0.7085
+      ],
+      "text_span": "Southern California Edison",
+      "extractor": "heuristic"
+    },
+    "header.recipient_name": {
+      "page": 1,
+      "bbox": [
+        0.1054,
+        0.8624,
+        0.2525,
+        0.8738
+      ],
+      "text_span": "VALUED CUSTOMER",
+      "extractor": "heuristic"
+    },
+    "header.recipient_id": {
+      "page": 1,
+      "bbox": [
+        0.0588,
+        0.1541,
+        0.1553,
+        0.1668
+      ],
+      "text_span": "2-00-000-0000",
+      "extractor": "heuristic"
+    },
+    "header.base_unit": {
+      "page": 1,
+      "bbox": [
+        0.0588,
+        0.1941,
+        0.9672,
+        0.7515
+      ],
+      "text_span": "$451.25 | SOUTH, CA 90000-0000",
+      "extractor": "heuristic"
+    },
+    "header.billing_period_start": {
+      "page": 1,
+      "bbox": [
+        0.4928,
+        0.4338,
+        0.55,
+        0.4451
+      ],
+      "text_span": "08/08/19",
+      "extractor": "heuristic"
+    },
+    "header.billing_period_end": {
+      "page": 1,
+      "bbox": [
+        0.5703,
+        0.4338,
+        0.6275,
+        0.4451
+      ],
+      "text_span": "09/09/19",
+      "extractor": "heuristic"
+    },
+    "header.due_date": {
+      "page": 1,
+      "bbox": [
+        0.8649,
+        0.1645,
+        0.9539,
+        0.1822
+      ],
+      "text_span": "10/01/19",
+      "extractor": "heuristic"
+    },
+    "header.declared_total": {
+      "page": 1,
+      "bbox": [
+        0.914,
+        0.7401,
+        0.9672,
+        0.7515
+      ],
+      "text_span": "$451.25",
+      "extractor": "heuristic"
+    },
+    "header.adjustment_1": {
+      "page": 1,
+      "bbox": [
+        0.523,
+        0.2768,
+        0.5762,
+        0.2882
+      ],
+      "text_span": "$874.60",
+      "extractor": "heuristic"
+    },
+    "header.adjustment_2": {
+      "page": 1,
+      "bbox": [
+        0.518,
+        0.2901,
+        0.576,
+        0.3015
+      ],
+      "text_span": "-$874.60",
+      "extractor": "heuristic"
+    },
+    "header.total_tax_amount": {
+      "page": 4,
+      "bbox": [
+        0.6231,
+        0.7717,
+        0.668,
+        0.783
+      ],
+      "text_span": "$10.67",
+      "extractor": "heuristic"
+    },
+    "line_items[1].quantity": {
+      "page": 4,
+      "bbox": [
+        0.3286,
+        0.5678,
+        0.3531,
+        0.5791
+      ],
+      "text_span": "422",
+      "extractor": "heuristic"
+    },
+    "line_items[1].uom_as_printed": {
+      "page": 4,
+      "bbox": [
+        0.357,
+        0.5678,
+        0.3864,
+        0.5791
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[1].unit_of_measure": {
+      "page": 4,
+      "bbox": [
+        0.357,
+        0.5678,
+        0.3864,
+        0.5791
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[1].line_total": {
+      "page": 4,
+      "bbox": [
+        0.623,
+        0.5678,
+        0.668,
+        0.5791
+      ],
+      "text_span": "$41.52",
+      "extractor": "heuristic"
+    },
+    "line_items[1].line_description": {
+      "page": 4,
+      "bbox": [
+        0.0732,
+        0.5678,
+        0.1286,
+        0.5791
+      ],
+      "text_span": "On peak",
+      "extractor": "heuristic"
+    },
+    "line_items[1].unit_value": {
+      "page": 4,
+      "bbox": [
+        0.4021,
+        0.5678,
+        0.4635,
+        0.5791
+      ],
+      "text_span": "$0.09839",
+      "extractor": "heuristic"
+    },
+    "line_items[2].quantity": {
+      "page": 4,
+      "bbox": [
+        0.3286,
+        0.581,
+        0.3531,
+        0.5924
+      ],
+      "text_span": "177",
+      "extractor": "heuristic"
+    },
+    "line_items[2].uom_as_printed": {
+      "page": 4,
+      "bbox": [
+        0.357,
+        0.581,
+        0.3864,
+        0.5924
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[2].unit_of_measure": {
+      "page": 4,
+      "bbox": [
+        0.357,
+        0.581,
+        0.3864,
+        0.5924
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[2].line_total": {
+      "page": 4,
+      "bbox": [
+        0.623,
+        0.581,
+        0.668,
+        0.5924
+      ],
+      "text_span": "$17.42",
+      "extractor": "heuristic"
+    },
+    "line_items[2].line_description": {
+      "page": 4,
+      "bbox": [
+        0.0732,
+        0.581,
+        0.1329,
+        0.5924
+      ],
+      "text_span": "Mid peak",
+      "extractor": "heuristic"
+    },
+    "line_items[2].unit_value": {
+      "page": 4,
+      "bbox": [
+        0.4021,
+        0.581,
+        0.4635,
+        0.5924
+      ],
+      "text_span": "$0.09839",
+      "extractor": "heuristic"
+    },
+    "line_items[3].quantity": {
+      "page": 4,
+      "bbox": [
+        0.316,
+        0.5944,
+        0.3528,
+        0.6058
+      ],
+      "text_span": "1,380",
+      "extractor": "heuristic"
+    },
+    "line_items[3].uom_as_printed": {
+      "page": 4,
+      "bbox": [
+        0.3567,
+        0.5944,
+        0.3861,
+        0.6058
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[3].unit_of_measure": {
+      "page": 4,
+      "bbox": [
+        0.3567,
+        0.5944,
+        0.3861,
+        0.6058
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[3].line_total": {
+      "page": 4,
+      "bbox": [
+        0.623,
+        0.5944,
+        0.668,
+        0.6058
+      ],
+      "text_span": "$89.45",
+      "extractor": "heuristic"
+    },
+    "line_items[3].line_description": {
+      "page": 4,
+      "bbox": [
+        0.0732,
+        0.5944,
+        0.1286,
+        0.6058
+      ],
+      "text_span": "Off peak",
+      "extractor": "heuristic"
+    },
+    "line_items[3].unit_value": {
+      "page": 4,
+      "bbox": [
+        0.4021,
+        0.5944,
+        0.4634,
+        0.6058
+      ],
+      "text_span": "$0.06482",
+      "extractor": "heuristic"
+    },
+    "line_items[4].quantity": {
+      "page": 4,
+      "bbox": [
+        0.3353,
+        0.6077,
+        0.3516,
+        0.619
+      ],
+      "text_span": "32",
+      "extractor": "heuristic"
+    },
+    "line_items[4].uom_as_printed": {
+      "page": 4,
+      "bbox": [
+        0.3556,
+        0.6077,
+        0.3866,
+        0.619
+      ],
+      "text_span": "days",
+      "extractor": "heuristic"
+    },
+    "line_items[4].unit_of_measure": {
+      "page": 4,
+      "bbox": [
+        0.3556,
+        0.6077,
+        0.3866,
+        0.619
+      ],
+      "text_span": "days",
+      "extractor": "heuristic"
+    },
+    "line_items[4].line_total": {
+      "page": 4,
+      "bbox": [
+        0.623,
+        0.6077,
+        0.668,
+        0.6191
+      ],
+      "text_span": "$10.27",
+      "extractor": "heuristic"
+    },
+    "line_items[4].line_description": {
+      "page": 4,
+      "bbox": [
+        0.0588,
+        0.6077,
+        0.1714,
+        0.619
+      ],
+      "text_span": "Customer charge",
+      "extractor": "heuristic"
+    },
+    "line_items[4].unit_value": {
+      "page": 4,
+      "bbox": [
+        0.4021,
+        0.6077,
+        0.4634,
+        0.619
+      ],
+      "text_span": "$0.32100",
+      "extractor": "heuristic"
+    },
+    "line_items[5].quantity": {
+      "page": 4,
+      "bbox": [
+        0.3353,
+        0.6211,
+        0.3516,
+        0.6324
+      ],
+      "text_span": "32",
+      "extractor": "heuristic"
+    },
+    "line_items[5].uom_as_printed": {
+      "page": 4,
+      "bbox": [
+        0.3556,
+        0.6211,
+        0.3866,
+        0.6324
+      ],
+      "text_span": "days",
+      "extractor": "heuristic"
+    },
+    "line_items[5].unit_of_measure": {
+      "page": 4,
+      "bbox": [
+        0.3556,
+        0.6211,
+        0.3866,
+        0.6324
+      ],
+      "text_span": "days",
+      "extractor": "heuristic"
+    },
+    "line_items[5].line_total": {
+      "page": 4,
+      "bbox": [
+        0.6314,
+        0.6211,
+        0.6682,
+        0.6324
+      ],
+      "text_span": "$0.99",
+      "extractor": "heuristic"
+    },
+    "line_items[5].line_description": {
+      "page": 4,
+      "bbox": [
+        0.0588,
+        0.6211,
+        0.1891,
+        0.6324
+      ],
+      "text_span": "3 phase service chg",
+      "extractor": "heuristic"
+    },
+    "line_items[5].unit_value": {
+      "page": 4,
+      "bbox": [
+        0.4021,
+        0.6211,
+        0.4634,
+        0.6324
+      ],
+      "text_span": "$0.03100",
+      "extractor": "heuristic"
+    },
+    "line_items[6].quantity": {
+      "page": 4,
+      "bbox": [
+        0.316,
+        0.6344,
+        0.3528,
+        0.6458
+      ],
+      "text_span": "1,979",
+      "extractor": "heuristic"
+    },
+    "line_items[6].uom_as_printed": {
+      "page": 4,
+      "bbox": [
+        0.3567,
+        0.6344,
+        0.3861,
+        0.6458
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[6].unit_of_measure": {
+      "page": 4,
+      "bbox": [
+        0.3567,
+        0.6344,
+        0.3861,
+        0.6458
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[6].line_total": {
+      "page": 4,
+      "bbox": [
+        0.6261,
+        0.6345,
+        0.6678,
+        0.6458
+      ],
+      "text_span": "-$6.06",
+      "extractor": "heuristic"
+    },
+    "line_items[6].line_description": {
+      "page": 4,
+      "bbox": [
+        0.0588,
+        0.6344,
+        0.1762,
+        0.6458
+      ],
+      "text_span": "CA Climate Credit",
+      "extractor": "heuristic"
+    },
+    "line_items[6].unit_value": {
+      "page": 4,
+      "bbox": [
+        0.4021,
+        0.6344,
+        0.4683,
+        0.6458
+      ],
+      "text_span": "-$0.00306",
+      "extractor": "heuristic"
+    },
+    "line_items[7].quantity": {
+      "page": 4,
+      "bbox": [
+        0.316,
+        0.6732,
+        0.3528,
+        0.6846
+      ],
+      "text_span": "1,979",
+      "extractor": "heuristic"
+    },
+    "line_items[7].uom_as_printed": {
+      "page": 4,
+      "bbox": [
+        0.3567,
+        0.6732,
+        0.3861,
+        0.6846
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[7].unit_of_measure": {
+      "page": 4,
+      "bbox": [
+        0.3567,
+        0.6732,
+        0.3861,
+        0.6846
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[7].line_total": {
+      "page": 4,
+      "bbox": [
+        0.623,
+        0.6732,
+        0.668,
+        0.6846
+      ],
+      "text_span": "$46.68",
+      "extractor": "heuristic"
+    },
+    "line_items[7].line_description": {
+      "page": 4,
+      "bbox": [
+        0.0732,
+        0.6732,
+        0.1075,
+        0.6846
+      ],
+      "text_span": "PCIA",
+      "extractor": "heuristic"
+    },
+    "line_items[7].unit_value": {
+      "page": 4,
+      "bbox": [
+        0.4021,
+        0.6732,
+        0.4635,
+        0.6846
+      ],
+      "text_span": "$0.02359",
+      "extractor": "heuristic"
+    },
+    "line_items[8].quantity": {
+      "page": 4,
+      "bbox": [
+        0.316,
+        0.6865,
+        0.3528,
+        0.6978
+      ],
+      "text_span": "1,979",
+      "extractor": "heuristic"
+    },
+    "line_items[8].uom_as_printed": {
+      "page": 4,
+      "bbox": [
+        0.3567,
+        0.6865,
+        0.3861,
+        0.6978
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[8].unit_of_measure": {
+      "page": 4,
+      "bbox": [
+        0.3567,
+        0.6865,
+        0.3861,
+        0.6978
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[8].line_total": {
+      "page": 4,
+      "bbox": [
+        0.6314,
+        0.6865,
+        0.6682,
+        0.6979
+      ],
+      "text_span": "$9.95",
+      "extractor": "heuristic"
+    },
+    "line_items[8].line_description": {
+      "page": 4,
+      "bbox": [
+        0.0732,
+        0.6865,
+        0.1987,
+        0.6978
+      ],
+      "text_span": "DWR Bond Charge",
+      "extractor": "heuristic"
+    },
+    "line_items[8].unit_value": {
+      "page": 4,
+      "bbox": [
+        0.4021,
+        0.6865,
+        0.4635,
+        0.6978
+      ],
+      "text_span": "$0.00503",
+      "extractor": "heuristic"
+    },
+    "line_items[9].quantity": {
+      "page": 4,
+      "bbox": [
+        0.316,
+        0.6999,
+        0.3528,
+        0.7112
+      ],
+      "text_span": "1,979",
+      "extractor": "heuristic"
+    },
+    "line_items[9].uom_as_printed": {
+      "page": 4,
+      "bbox": [
+        0.3567,
+        0.6999,
+        0.3861,
+        0.7112
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[9].unit_of_measure": {
+      "page": 4,
+      "bbox": [
+        0.3567,
+        0.6999,
+        0.3861,
+        0.7112
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[9].line_total": {
+      "page": 4,
+      "bbox": [
+        0.6314,
+        0.6999,
+        0.6682,
+        0.7112
+      ],
+      "text_span": "$0.83",
+      "extractor": "heuristic"
+    },
+    "line_items[9].line_description": {
+      "page": 4,
+      "bbox": [
+        0.0732,
+        0.6999,
+        0.1034,
+        0.7112
+      ],
+      "text_span": "CTC",
+      "extractor": "heuristic"
+    },
+    "line_items[9].unit_value": {
+      "page": 4,
+      "bbox": [
+        0.4021,
+        0.6999,
+        0.4635,
+        0.7112
+      ],
+      "text_span": "$0.00042",
+      "extractor": "heuristic"
+    },
+    "line_items[10].line_total": {
+      "page": 4,
+      "bbox": [
+        0.6314,
+        0.7386,
+        0.6682,
+        0.75
+      ],
+      "text_span": "$2.44",
+      "extractor": "heuristic"
+    },
+    "line_items[10].line_description": {
+      "page": 4,
+      "bbox": [
+        0.0732,
+        0.7386,
+        0.2842,
+        0.75
+      ],
+      "text_span": "Generation Municipal Surcharge",
+      "extractor": "heuristic"
+    },
+    "line_items[11].quantity": {
+      "page": 6,
+      "bbox": [
+        0.2779,
+        0.299,
+        0.3311,
+        0.3103
+      ],
+      "text_span": "1380.94",
+      "extractor": "heuristic"
+    },
+    "line_items[11].uom_as_printed": {
+      "page": 6,
+      "bbox": [
+        0.3351,
+        0.299,
+        0.3645,
+        0.3103
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[11].unit_of_measure": {
+      "page": 6,
+      "bbox": [
+        0.3351,
+        0.299,
+        0.3645,
+        0.3103
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[11].line_total": {
+      "page": 6,
+      "bbox": [
+        0.623,
+        0.2989,
+        0.668,
+        0.3103
+      ],
+      "text_span": "$74.67",
+      "extractor": "heuristic"
+    },
+    "line_items[11].line_description": {
+      "page": 6,
+      "bbox": [
+        0.0588,
+        0.2989,
+        0.2141,
+        0.3236
+      ],
+      "text_span": "Clean Power -Off-Peak Summer",
+      "extractor": "heuristic"
+    },
+    "line_items[11].unit_value": {
+      "page": 6,
+      "bbox": [
+        0.3877,
+        0.299,
+        0.4409,
+        0.3103
+      ],
+      "text_span": "0.05407",
+      "extractor": "heuristic"
+    },
+    "line_items[12].quantity": {
+      "page": 6,
+      "bbox": [
+        0.2779,
+        0.3256,
+        0.3229,
+        0.337
+      ],
+      "text_span": "176.66",
+      "extractor": "heuristic"
+    },
+    "line_items[12].uom_as_printed": {
+      "page": 6,
+      "bbox": [
+        0.327,
+        0.3256,
+        0.3564,
+        0.337
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[12].unit_of_measure": {
+      "page": 6,
+      "bbox": [
+        0.327,
+        0.3256,
+        0.3564,
+        0.337
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[12].line_total": {
+      "page": 6,
+      "bbox": [
+        0.623,
+        0.3256,
+        0.668,
+        0.3369
+      ],
+      "text_span": "$17.78",
+      "extractor": "heuristic"
+    },
+    "line_items[12].line_description": {
+      "page": 6,
+      "bbox": [
+        0.0588,
+        0.3256,
+        0.2181,
+        0.3503
+      ],
+      "text_span": "Clean Power -Mid-Peak Summer",
+      "extractor": "heuristic"
+    },
+    "line_items[12].unit_value": {
+      "page": 6,
+      "bbox": [
+        0.3796,
+        0.3256,
+        0.4327,
+        0.337
+      ],
+      "text_span": "0.10067",
+      "extractor": "heuristic"
+    },
+    "line_items[13].quantity": {
+      "page": 6,
+      "bbox": [
+        0.2779,
+        0.3522,
+        0.3229,
+        0.3636
+      ],
+      "text_span": "421.65",
+      "extractor": "heuristic"
+    },
+    "line_items[13].uom_as_printed": {
+      "page": 6,
+      "bbox": [
+        0.327,
+        0.3522,
+        0.3564,
+        0.3636
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[13].unit_of_measure": {
+      "page": 6,
+      "bbox": [
+        0.327,
+        0.3522,
+        0.3564,
+        0.3636
+      ],
+      "text_span": "kWh",
+      "extractor": "heuristic"
+    },
+    "line_items[13].line_total": {
+      "page": 6,
+      "bbox": [
+        0.6149,
+        0.3522,
+        0.668,
+        0.3636
+      ],
+      "text_span": "$123.26",
+      "extractor": "heuristic"
+    },
+    "line_items[13].line_description": {
+      "page": 6,
+      "bbox": [
+        0.0588,
+        0.3522,
+        0.2141,
+        0.377
+      ],
+      "text_span": "Clean Power -On-Peak Summer",
+      "extractor": "heuristic"
+    },
+    "line_items[13].unit_value": {
+      "page": 6,
+      "bbox": [
+        0.3796,
+        0.3522,
+        0.4327,
+        0.3636
+      ],
+      "text_span": "0.29232",
+      "extractor": "heuristic"
+    },
+    "line_items[14].line_total": {
+      "page": 6,
+      "bbox": [
+        0.623,
+        0.3789,
+        0.668,
+        0.3902
+      ],
+      "text_span": "$10.79",
+      "extractor": "heuristic"
+    },
+    "line_items[14].line_description": {
+      "page": 6,
+      "bbox": [
+        0.0588,
+        0.3789,
+        0.1657,
+        0.3902
+      ],
+      "text_span": "Utility Users Tax",
+      "extractor": "heuristic"
+    },
+    "line_items[15].line_total": {
+      "page": 6,
+      "bbox": [
+        0.6314,
+        0.3922,
+        0.6682,
+        0.4036
+      ],
+      "text_span": "$0.59",
+      "extractor": "heuristic"
+    },
+    "line_items[15].line_description": {
+      "page": 6,
+      "bbox": [
+        0.0588,
+        0.3923,
+        0.1773,
+        0.4036
+      ],
+      "text_span": "Energy Surcharge",
+      "extractor": "heuristic"
+    }
+  },
+  "reconciliation": {
+    "is_valid": true,
+    "tolerance": "0.01",
+    "components": {
+      "line_items": {
+        "value": "440.58",
+        "unit": "USD",
+        "counted": true,
+        "count": 15
+      },
+      "adjustment_1": {
+        "value": "874.60",
+        "unit": "USD",
+        "counted": true
+      },
+      "adjustment_2": {
+        "value": "-874.60",
+        "unit": "USD",
+        "counted": true
+      },
+      "total_tax_amount": {
+        "value": "10.67",
+        "unit": "USD",
+        "counted": true
+      },
+      "adjustment_3": {
+        "value": "0",
+        "unit": "USD",
+        "counted": true,
+        "note": "not printed on the bill"
+      }
+    },
+    "expected_total": "451.25",
+    "declared_total": "451.25",
+    "diff": "0.00",
+    "checks": [
+      {
+        "name": "line[1]",
+        "passed": true,
+        "expected": "41.52058",
+        "actual": "41.52",
+        "diff": "-0.00058",
+        "note": null
+      },
+      {
+        "name": "line[2]",
+        "passed": true,
+        "expected": "17.41503",
+        "actual": "17.42",
+        "diff": "0.00497",
+        "note": null
+      },
+      {
+        "name": "line[3]",
+        "passed": true,
+        "expected": "89.45160",
+        "actual": "89.45",
+        "diff": "-0.00160",
+        "note": null
+      },
+      {
+        "name": "line[4]",
+        "passed": true,
+        "expected": "10.27200",
+        "actual": "10.27",
+        "diff": "-0.00200",
+        "note": null
+      },
+      {
+        "name": "line[5]",
+        "passed": true,
+        "expected": "0.99200",
+        "actual": "0.99",
+        "diff": "-0.00200",
+        "note": null
+      },
+      {
+        "name": "line[6]",
+        "passed": true,
+        "expected": "-6.05574",
+        "actual": "-6.06",
+        "diff": "-0.00426",
+        "note": null
+      },
+      {
+        "name": "line[7]",
+        "passed": true,
+        "expected": "46.68461",
+        "actual": "46.68",
+        "diff": "-0.00461",
+        "note": null
+      },
+      {
+        "name": "line[8]",
+        "passed": true,
+        "expected": "9.95437",
+        "actual": "9.95",
+        "diff": "-0.00437",
+        "note": null
+      },
+      {
+        "name": "line[9]",
+        "passed": true,
+        "expected": "0.83118",
+        "actual": "0.83",
+        "diff": "-0.00118",
+        "note": null
+      },
+      {
+        "name": "line[11]",
+        "passed": true,
+        "expected": "74.6674258",
+        "actual": "74.67",
+        "diff": "0.0025742",
+        "note": null
+      },
+      {
+        "name": "line[12]",
+        "passed": true,
+        "expected": "17.7843622",
+        "actual": "17.78",
+        "diff": "-0.0043622",
+        "note": null
+      },
+      {
+        "name": "line[13]",
+        "passed": true,
+        "expected": "123.2567280",
+        "actual": "123.26",
+        "diff": "0.0032720",
+        "note": null
+      },
+      {
+        "name": "subtotal_lines_1_to_10",
+        "passed": true,
+        "expected": "213.49",
+        "actual": "213.49",
+        "diff": "0.00",
+        "note": null
+      },
+      {
+        "name": "subtotal_lines_1_to_10",
+        "passed": true,
+        "expected": "224.16",
+        "actual": "224.16",
+        "diff": "0.00",
+        "note": "lines plus the taxes printed in this section"
+      },
+      {
+        "name": "subtotal_lines_11_to_15",
+        "passed": true,
+        "expected": "227.09",
+        "actual": "227.09",
+        "diff": "0.00",
+        "note": null
+      },
+      {
+        "name": "subtotal_lines_11_to_15",
+        "passed": true,
+        "expected": "227.09",
+        "actual": "227.09",
+        "diff": "0.00",
+        "note": null
+      },
+      {
+        "name": "subtotal_lines_1_to_15",
+        "passed": true,
+        "expected": "451.25",
+        "actual": "451.25",
+        "diff": "0.00",
+        "note": "lines plus the taxes printed in this section"
+      },
+      {
+        "name": "tax_rate[0]",
+        "passed": true,
+        "expected": "10.6745000",
+        "actual": "10.67",
+        "diff": "-0.0045000",
+        "note": "5.00000% of 213.49"
+      },
+      {
+        "name": "balance_forward",
+        "passed": true,
+        "expected": "0.00",
+        "actual": "0.00",
+        "diff": "0.00",
+        "note": null
+      },
+      {
+        "name": "amount_due",
+        "passed": true,
+        "expected": "451.25",
+        "actual": "451.25",
+        "diff": "0.00",
+        "note": null
+      }
+    ]
+  },
+  "adjustment_3_in_amount_due": null,
+  "extractors_used": [
+    "heuristic"
+  ],
+  "model_check": null,
+  "notes": []
+}

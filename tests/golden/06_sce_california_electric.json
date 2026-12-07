@@ -1,0 +1,176 @@
+{
+  "_source": "Written by hand from the printed bill (a published sample bill, not one of the brief's five), not from the service's output. Descriptions are the row's own text plus wrapped lines; section headings ('Energy-Summer') are not part of a row. 'Whittier UUT' is printed after the subtotal, so it is tax outside the lines; 'Utility Users Tax' is printed among the charge rows of the second account, so it stays a line. No bill number is printed ('STMT 09122019 P2' is a scan line).",
+  "header": {
+    "document_number": null,
+    "document_date": "2019-09-12",
+    "issuer_name": "Southern California Edison",
+    "issuer_id": null,
+    "recipient_name": "VALUED CUSTOMER",
+    "recipient_id": "2-00-000-0000",
+    "base_unit": "USD",
+    "declared_total": "451.25",
+    "adjustment_1": "874.60",
+    "adjustment_1_unit": "USD",
+    "adjustment_2": "-874.60",
+    "adjustment_2_unit": "USD",
+    "adjustment_3": "0",
+    "adjustment_3_unit": "USD",
+    "total_tax_amount": "10.67",
+    "billing_period_start": "2019-08-08",
+    "billing_period_end": "2019-09-09",
+    "due_date": "2019-10-01"
+  },
+  "line_items": [
+    {
+      "line_number": 1,
+      "line_description": "On peak",
+      "classification_code": null,
+      "quantity": "422",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.09839",
+      "line_total": "41.52"
+    },
+    {
+      "line_number": 2,
+      "line_description": "Mid peak",
+      "classification_code": null,
+      "quantity": "177",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.09839",
+      "line_total": "17.42"
+    },
+    {
+      "line_number": 3,
+      "line_description": "Off peak",
+      "classification_code": null,
+      "quantity": "1380",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.06482",
+      "line_total": "89.45"
+    },
+    {
+      "line_number": 4,
+      "line_description": "Customer charge",
+      "classification_code": null,
+      "quantity": "32",
+      "unit_of_measure": "DAY",
+      "uom_as_printed": "days",
+      "unit_value": "0.32100",
+      "line_total": "10.27"
+    },
+    {
+      "line_number": 5,
+      "line_description": "3 phase service chg",
+      "classification_code": null,
+      "quantity": "32",
+      "unit_of_measure": "DAY",
+      "uom_as_printed": "days",
+      "unit_value": "0.03100",
+      "line_total": "0.99"
+    },
+    {
+      "line_number": 6,
+      "line_description": "CA Climate Credit",
+      "classification_code": null,
+      "quantity": "1979",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "-0.00306",
+      "line_total": "-6.06"
+    },
+    {
+      "line_number": 7,
+      "line_description": "PCIA",
+      "classification_code": null,
+      "quantity": "1979",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.02359",
+      "line_total": "46.68"
+    },
+    {
+      "line_number": 8,
+      "line_description": "DWR Bond Charge",
+      "classification_code": null,
+      "quantity": "1979",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.00503",
+      "line_total": "9.95"
+    },
+    {
+      "line_number": 9,
+      "line_description": "CTC",
+      "classification_code": null,
+      "quantity": "1979",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.00042",
+      "line_total": "0.83"
+    },
+    {
+      "line_number": 10,
+      "line_description": "Generation Municipal Surcharge",
+      "classification_code": null,
+      "quantity": null,
+      "unit_of_measure": null,
+      "uom_as_printed": null,
+      "unit_value": null,
+      "line_total": "2.44"
+    },
+    {
+      "line_number": 11,
+      "line_description": "Clean Power -Off-Peak Summer",
+      "classification_code": null,
+      "quantity": "1380.94",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.05407",
+      "line_total": "74.67"
+    },
+    {
+      "line_number": 12,
+      "line_description": "Clean Power -Mid-Peak Summer",
+      "classification_code": null,
+      "quantity": "176.66",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.10067",
+      "line_total": "17.78"
+    },
+    {
+      "line_number": 13,
+      "line_description": "Clean Power -On-Peak Summer",
+      "classification_code": null,
+      "quantity": "421.65",
+      "unit_of_measure": "KWH",
+      "uom_as_printed": "kWh",
+      "unit_value": "0.29232",
+      "line_total": "123.26"
+    },
+    {
+      "line_number": 14,
+      "line_description": "Utility Users Tax",
+      "classification_code": null,
+      "quantity": null,
+      "unit_of_measure": null,
+      "uom_as_printed": null,
+      "unit_value": null,
+      "line_total": "10.79"
+    },
+    {
+      "line_number": 15,
+      "line_description": "Energy Surcharge",
+      "classification_code": null,
+      "quantity": null,
+      "unit_of_measure": null,
+      "uom_as_printed": null,
+      "unit_value": null,
+      "line_total": "0.59"
+    }
+  ],
+  "is_arithmetic_valid": true
+}
