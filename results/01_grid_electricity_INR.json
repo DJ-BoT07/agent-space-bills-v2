@@ -194,22 +194,19 @@
     }
   ],
   "is_arithmetic_valid": true,
-  "needs_review": true,
-  "review_reasons": [
-    "extractor_disagreement:header.issuer_name: rules 'Westline Power Distribution Co. Ltd.' vs model 'WESTLINE POWER DISTRIBUTION'",
-    "low_confidence:header.issuer_name=0.500"
-  ],
+  "needs_review": false,
+  "review_reasons": [],
   "confidence": {
-    "header.document_number": "1.000",
-    "header.document_date": "1.000",
-    "header.issuer_name": "0.500",
+    "header.document_number": "0.850",
+    "header.document_date": "0.850",
+    "header.issuer_name": "0.850",
     "header.issuer_id": "0.850",
-    "header.recipient_name": "1.000",
-    "header.recipient_id": "1.000",
+    "header.recipient_name": "0.850",
+    "header.recipient_id": "0.850",
     "header.base_unit": "0.850",
-    "header.billing_period_start": "1.000",
-    "header.billing_period_end": "1.000",
-    "header.due_date": "1.000",
+    "header.billing_period_start": "0.850",
+    "header.billing_period_end": "0.850",
+    "header.due_date": "0.850",
     "header.declared_total": "1.000",
     "header.adjustment_1": "1.000",
     "header.adjustment_2": "1.000",
@@ -324,7 +321,7 @@
         0.0761
       ],
       "text_span": "WPD/2026/11/0048217",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.document_date": {
       "page": 1,
@@ -335,7 +332,7 @@
         0.0896
       ],
       "text_span": "24-Nov-2026",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.issuer_name": {
       "page": 1,
@@ -346,7 +343,7 @@
         0.076
       ],
       "text_span": "Westline Power Distribution Co. Ltd.",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.issuer_id": {
       "page": 1,
@@ -357,7 +354,7 @@
         0.103
       ],
       "text_span": "27AAFCW6120R1ZP",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.recipient_name": {
       "page": 1,
@@ -368,7 +365,7 @@
         0.1519
       ],
       "text_span": "Mr. Sanjay Kulkarni",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.recipient_id": {
       "page": 1,
@@ -379,7 +376,7 @@
         0.166
       ],
       "text_span": "170441290312",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.base_unit": {
       "page": 2,
@@ -390,7 +387,7 @@
         0.44
       ],
       "text_span": "Rs.",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.billing_period_start": {
       "page": 1,
@@ -401,7 +398,7 @@
         0.1031
       ],
       "text_span": "23-Oct-2026",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.billing_period_end": {
       "page": 1,
@@ -412,7 +409,7 @@
         0.1031
       ],
       "text_span": "22-Nov-2026",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.due_date": {
       "page": 1,
@@ -423,7 +420,7 @@
         0.1165
       ],
       "text_span": "08-Dec-2026",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.declared_total": {
       "page": 2,
@@ -434,7 +431,7 @@
         0.44
       ],
       "text_span": "5,843.40",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.adjustment_1": {
       "page": 2,
@@ -445,7 +442,7 @@
         0.3644
       ],
       "text_span": "2,310.50",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.adjustment_2": {
       "page": 2,
@@ -456,7 +453,7 @@
         0.3832
       ],
       "text_span": "(2,000.00)",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "header.total_tax_amount": {
       "page": 2,
@@ -467,7 +464,7 @@
         0.4209
       ],
       "text_span": "763.16",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[1].quantity": {
       "page": 1,
@@ -478,7 +475,7 @@
         0.2591
       ],
       "text_span": "5",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[1].uom_as_printed": {
       "page": 1,
@@ -489,7 +486,7 @@
         0.2591
       ],
       "text_span": "kW",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[1].unit_of_measure": {
       "page": 1,
@@ -500,7 +497,7 @@
         0.2591
       ],
       "text_span": "kW",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[1].line_total": {
       "page": 1,
@@ -511,7 +508,7 @@
         0.2591
       ],
       "text_span": "650.00",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[1].line_description": {
       "page": 1,
@@ -522,7 +519,7 @@
         0.2591
       ],
       "text_span": "Fixed charge, sanctioned load",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[1].classification_code": {
       "page": 1,
@@ -533,7 +530,7 @@
         0.2591
       ],
       "text_span": "FC-R1",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[1].unit_value": {
       "page": 1,
@@ -544,7 +541,7 @@
         0.2591
       ],
       "text_span": "130.0000",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[2].quantity": {
       "page": 1,
@@ -555,7 +552,7 @@
         0.2826
       ],
       "text_span": "100",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[2].uom_as_printed": {
       "page": 1,
@@ -566,7 +563,7 @@
         0.2826
       ],
       "text_span": "kWh",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[2].unit_of_measure": {
       "page": 1,
@@ -577,7 +574,7 @@
         0.2826
       ],
       "text_span": "kWh",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[2].line_total": {
       "page": 1,
@@ -588,7 +585,7 @@
         0.2826
       ],
       "text_span": "441.00",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[2].line_description": {
       "page": 1,
@@ -599,7 +596,7 @@
         0.2826
       ],
       "text_span": "Energy charge, 0 to 100 kWh",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[2].classification_code": {
       "page": 1,
@@ -610,7 +607,7 @@
         0.2826
       ],
       "text_span": "EN-S1",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[2].unit_value": {
       "page": 1,
@@ -621,7 +618,7 @@
         0.2826
       ],
       "text_span": "4.4100",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[3].quantity": {
       "page": 1,
@@ -632,7 +629,7 @@
         0.3062
       ],
       "text_span": "200",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[3].uom_as_printed": {
       "page": 1,
@@ -643,7 +640,7 @@
         0.3062
       ],
       "text_span": "kWh",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[3].unit_of_measure": {
       "page": 1,
@@ -654,7 +651,7 @@
         0.3062
       ],
       "text_span": "kWh",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[3].line_total": {
       "page": 1,
@@ -665,7 +662,7 @@
         0.3062
       ],
       "text_span": "1,504.00",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[3].line_description": {
       "page": 1,
@@ -676,7 +673,7 @@
         0.3062
       ],
       "text_span": "Energy charge, 101 to 300 kWh",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[3].classification_code": {
       "page": 1,
@@ -687,7 +684,7 @@
         0.3062
       ],
       "text_span": "EN-S2",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[3].unit_value": {
       "page": 1,
@@ -698,7 +695,7 @@
         0.3062
       ],
       "text_span": "7.5200",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[4].quantity": {
       "page": 1,
@@ -709,7 +706,7 @@
         0.3298
       ],
       "text_span": "142",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[4].uom_as_printed": {
       "page": 1,
@@ -720,7 +717,7 @@
         0.3298
       ],
       "text_span": "kWh",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[4].unit_of_measure": {
       "page": 1,
@@ -731,7 +728,7 @@
         0.3298
       ],
       "text_span": "kWh",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[4].line_total": {
       "page": 1,
@@ -742,7 +739,7 @@
         0.3298
       ],
       "text_span": "1,517.98",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[4].line_description": {
       "page": 1,
@@ -753,7 +750,7 @@
         0.3298
       ],
       "text_span": "Energy charge, 301 to 500 kWh",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[4].classification_code": {
       "page": 1,
@@ -764,7 +761,7 @@
         0.3298
       ],
       "text_span": "EN-S3",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[4].unit_value": {
       "page": 1,
@@ -775,7 +772,7 @@
         0.3298
       ],
       "text_span": "10.6900",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[5].quantity": {
       "page": 1,
@@ -786,7 +783,7 @@
         0.3533
       ],
       "text_span": "442",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[5].uom_as_printed": {
       "page": 1,
@@ -797,7 +794,7 @@
         0.3533
       ],
       "text_span": "kWh",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[5].unit_of_measure": {
       "page": 1,
@@ -808,7 +805,7 @@
         0.3533
       ],
       "text_span": "kWh",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[5].line_total": {
       "page": 1,
@@ -819,7 +816,7 @@
         0.3533
       ],
       "text_span": "517.14",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[5].line_description": {
       "page": 1,
@@ -830,7 +827,7 @@
         0.3533
       ],
       "text_span": "Wheeling charge",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[5].classification_code": {
       "page": 1,
@@ -841,7 +838,7 @@
         0.3533
       ],
       "text_span": "WH-1",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[5].unit_value": {
       "page": 1,
@@ -852,7 +849,7 @@
         0.3533
       ],
       "text_span": "1.1700",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[6].quantity": {
       "page": 1,
@@ -863,7 +860,7 @@
         0.3769
       ],
       "text_span": "442",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[6].uom_as_printed": {
       "page": 1,
@@ -874,7 +871,7 @@
         0.3769
       ],
       "text_span": "kWh",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[6].unit_of_measure": {
       "page": 1,
@@ -885,7 +882,7 @@
         0.3769
       ],
       "text_span": "kWh",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[6].line_total": {
       "page": 1,
@@ -896,7 +893,7 @@
         0.3769
       ],
       "text_span": "114.04",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[6].line_description": {
       "page": 1,
@@ -907,7 +904,7 @@
         0.3769
       ],
       "text_span": "Fuel adjustment charge",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[6].classification_code": {
       "page": 1,
@@ -918,7 +915,7 @@
         0.3769
       ],
       "text_span": "FAC-26",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[6].unit_value": {
       "page": 1,
@@ -929,7 +926,7 @@
         0.3769
       ],
       "text_span": "0.2580",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[7].quantity": {
       "page": 1,
@@ -940,7 +937,7 @@
         0.4005
       ],
       "text_span": "442",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[7].uom_as_printed": {
       "page": 1,
@@ -951,7 +948,7 @@
         0.4005
       ],
       "text_span": "kWh",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[7].unit_of_measure": {
       "page": 1,
@@ -962,7 +959,7 @@
         0.4005
       ],
       "text_span": "kWh",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[7].line_total": {
       "page": 1,
@@ -973,7 +970,7 @@
         0.4005
       ],
       "text_span": "33.15",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[7].line_description": {
       "page": 1,
@@ -984,7 +981,7 @@
         0.4005
       ],
       "text_span": "Regulatory asset charge",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[7].classification_code": {
       "page": 1,
@@ -995,7 +992,7 @@
         0.4005
       ],
       "text_span": "RA-1",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[7].unit_value": {
       "page": 1,
@@ -1006,7 +1003,7 @@
         0.4005
       ],
       "text_span": "0.0750",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[8].quantity": {
       "page": 1,
@@ -1017,7 +1014,7 @@
         0.424
       ],
       "text_span": "64",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[8].uom_as_printed": {
       "page": 1,
@@ -1028,7 +1025,7 @@
         0.424
       ],
       "text_span": "kWh",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[8].unit_of_measure": {
       "page": 1,
@@ -1039,7 +1036,7 @@
         0.424
       ],
       "text_span": "kWh",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[8].line_total": {
       "page": 1,
@@ -1050,7 +1047,7 @@
         0.424
       ],
       "text_span": "51.20",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[8].line_description": {
       "page": 1,
@@ -1061,7 +1058,7 @@
         0.424
       ],
       "text_span": "Peak-hour surcharge, 6 pm to 10 pm",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[8].classification_code": {
       "page": 1,
@@ -1072,7 +1069,7 @@
         0.424
       ],
       "text_span": "TOD-P",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[8].unit_value": {
       "page": 1,
@@ -1083,7 +1080,7 @@
         0.424
       ],
       "text_span": "0.8000",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[9].line_total": {
       "page": 1,
@@ -1094,7 +1091,7 @@
         0.4476
       ],
       "text_span": "(45.00)",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[9].line_description": {
       "page": 1,
@@ -1105,7 +1102,7 @@
         0.4476
       ],
       "text_span": "Off-peak rebate",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[9].classification_code": {
       "page": 1,
@@ -1116,7 +1113,7 @@
         0.4476
       ],
       "text_span": "TOD-O",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[10].quantity": {
       "page": 1,
@@ -1127,7 +1124,7 @@
         0.4712
       ],
       "text_span": "1",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[10].uom_as_printed": {
       "page": 1,
@@ -1138,7 +1135,7 @@
         0.4712
       ],
       "text_span": "EA",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[10].unit_of_measure": {
       "page": 1,
@@ -1149,7 +1146,7 @@
         0.4712
       ],
       "text_span": "EA",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[10].line_total": {
       "page": 1,
@@ -1160,7 +1157,7 @@
         0.4712
       ],
       "text_span": "35.00",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[10].line_description": {
       "page": 1,
@@ -1171,7 +1168,7 @@
         0.4712
       ],
       "text_span": "Meter rent",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[10].classification_code": {
       "page": 1,
@@ -1182,7 +1179,7 @@
         0.4712
       ],
       "text_span": "MR-1",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[10].unit_value": {
       "page": 1,
@@ -1193,7 +1190,7 @@
         0.4712
       ],
       "text_span": "35.0000",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[11].quantity": {
       "page": 2,
@@ -1204,7 +1201,7 @@
         0.1958
       ],
       "text_span": "1",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[11].uom_as_printed": {
       "page": 2,
@@ -1215,7 +1212,7 @@
         0.1958
       ],
       "text_span": "EA",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[11].unit_of_measure": {
       "page": 2,
@@ -1226,7 +1223,7 @@
         0.1958
       ],
       "text_span": "EA",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[11].line_total": {
       "page": 2,
@@ -1237,7 +1234,7 @@
         0.1958
       ],
       "text_span": "12.50",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[11].line_description": {
       "page": 2,
@@ -1248,7 +1245,7 @@
         0.1958
       ],
       "text_span": "Smart-meter charge",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[11].classification_code": {
       "page": 2,
@@ -1259,7 +1256,7 @@
         0.1958
       ],
       "text_span": "SM-1",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[11].unit_value": {
       "page": 2,
@@ -1270,7 +1267,7 @@
         0.1958
       ],
       "text_span": "12.5000",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[12].quantity": {
       "page": 2,
@@ -1281,7 +1278,7 @@
         0.2193
       ],
       "text_span": "442",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[12].uom_as_printed": {
       "page": 2,
@@ -1292,7 +1289,7 @@
         0.2193
       ],
       "text_span": "kWh",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[12].unit_of_measure": {
       "page": 2,
@@ -1303,7 +1300,7 @@
         0.2193
       ],
       "text_span": "kWh",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[12].line_total": {
       "page": 2,
@@ -1314,7 +1311,7 @@
         0.2193
       ],
       "text_span": "22.10",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[12].line_description": {
       "page": 2,
@@ -1325,7 +1322,7 @@
         0.2193
       ],
       "text_span": "Green energy contribution",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[12].classification_code": {
       "page": 2,
@@ -1336,7 +1333,7 @@
         0.2193
       ],
       "text_span": "GE-1",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[12].unit_value": {
       "page": 2,
@@ -1347,7 +1344,7 @@
         0.2193
       ],
       "text_span": "0.0500",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[13].quantity": {
       "page": 2,
@@ -1358,7 +1355,7 @@
         0.2429
       ],
       "text_span": "442",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[13].uom_as_printed": {
       "page": 2,
@@ -1369,7 +1366,7 @@
         0.2429
       ],
       "text_span": "kWh",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[13].unit_of_measure": {
       "page": 2,
@@ -1380,7 +1377,7 @@
         0.2429
       ],
       "text_span": "kWh",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[13].line_total": {
       "page": 2,
@@ -1391,7 +1388,7 @@
         0.2429
       ],
       "text_span": "4.86",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[13].line_description": {
       "page": 2,
@@ -1402,7 +1399,7 @@
         0.2429
       ],
       "text_span": "Pollution control cess",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[13].classification_code": {
       "page": 2,
@@ -1413,7 +1410,7 @@
         0.2429
       ],
       "text_span": "PC-1",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[13].unit_value": {
       "page": 2,
@@ -1424,7 +1421,7 @@
         0.2429
       ],
       "text_span": "0.0110",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[14].line_total": {
       "page": 2,
@@ -1435,7 +1432,7 @@
         0.2665
       ],
       "text_span": "28.40",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[14].line_description": {
       "page": 2,
@@ -1446,7 +1443,7 @@
         0.2665
       ],
       "text_span": "Late payment charge, previous bill",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[14].classification_code": {
       "page": 2,
@@ -1457,7 +1454,7 @@
         0.2665
       ],
       "text_span": "LPC",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[15].line_total": {
       "page": 2,
@@ -1468,7 +1465,7 @@
         0.29
       ],
       "text_span": "(34.63)",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[15].line_description": {
       "page": 2,
@@ -1479,7 +1476,7 @@
         0.29
       ],
       "text_span": "Prompt-payment discount, 1% of energy",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[15].classification_code": {
       "page": 2,
@@ -1490,7 +1487,7 @@
         0.29
       ],
       "text_span": "PPD",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[16].line_total": {
       "page": 2,
@@ -1501,7 +1498,7 @@
         0.3136
       ],
       "text_span": "(22.00)",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[16].line_description": {
       "page": 2,
@@ -1512,7 +1509,7 @@
         0.3136
       ],
       "text_span": "Interest on security deposit",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[16].classification_code": {
       "page": 2,
@@ -1523,7 +1520,7 @@
         0.3136
       ],
       "text_span": "SD-INT",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[17].line_total": {
       "page": 2,
@@ -1534,7 +1531,7 @@
         0.3372
       ],
       "text_span": "(60.00)",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[17].line_description": {
       "page": 2,
@@ -1545,7 +1542,7 @@
         0.3372
       ],
       "text_span": "Lifeline units subsidy",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     },
     "line_items[17].classification_code": {
       "page": 2,
@@ -1556,7 +1553,7 @@
         0.3372
       ],
       "text_span": "SUB-L",
-      "extractor": "heuristic+llm:groq"
+      "extractor": "heuristic"
     }
   },
   "reconciliation": {
@@ -1735,62 +1732,8 @@
   },
   "adjustment_3_in_amount_due": null,
   "extractors_used": [
-    "heuristic",
-    "llm:groq"
+    "heuristic"
   ],
-  "model_check": {
-    "provider": "groq",
-    "ms": 6259,
-    "agreed": [
-      "header.adjustment_1",
-      "header.adjustment_2",
-      "header.billing_period_end",
-      "header.billing_period_start",
-      "header.declared_total",
-      "header.document_date",
-      "header.document_number",
-      "header.due_date",
-      "header.recipient_id",
-      "header.recipient_name",
-      "header.total_tax_amount",
-      "line_items[10].line_total",
-      "line_items[11].line_total",
-      "line_items[12].line_total",
-      "line_items[13].line_total",
-      "line_items[14].line_total",
-      "line_items[15].line_total",
-      "line_items[16].line_total",
-      "line_items[17].line_total",
-      "line_items[1].line_total",
-      "line_items[2].line_total",
-      "line_items[3].line_total",
-      "line_items[4].line_total",
-      "line_items[5].line_total",
-      "line_items[6].line_total",
-      "line_items[7].line_total",
-      "line_items[8].line_total",
-      "line_items[9].line_total"
-    ],
-    "disagreed": [
-      "header.issuer_name"
-    ],
-    "filled_by_model": [],
-    "differences": [
-      {
-        "field": "header.issuer_name",
-        "rules": "Westline Power Distribution Co. Ltd.",
-        "model": "WESTLINE POWER DISTRIBUTION"
-      }
-    ],
-    "notes": [],
-    "attempts": [
-      {
-        "name": "groq",
-        "ok": true,
-        "error": null,
-        "ms": 6259
-      }
-    ]
-  },
+  "model_check": null,
   "notes": []
 }
