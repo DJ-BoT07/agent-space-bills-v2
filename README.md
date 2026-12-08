@@ -19,7 +19,7 @@ Design doc, with the options considered and the review log: [`docs/designs/2026-
 ## Run it
 
 ```bash
-git clone <this repo> && cd agent-space-bills
+git clone <this repo> && cd agent-space-bills-v2
 docker compose up --build
 ```
 
@@ -49,7 +49,7 @@ python -m app.eval   # (inside the container) field-by-field comparison with tes
 ## Tests
 
 ```bash
-docker compose run --rm api pytest -q          # 151 tests, ~1 min, needs the db service (started automatically)
+docker compose run --rm api pytest -q          # 190 tests, ~1 min, needs the db service (started automatically)
 docker compose run --rm api python -m app.eval --extract samples -v
 ```
 
@@ -64,6 +64,7 @@ docker compose run --rm api python -m app.eval --extract samples -v
 | `tests/test_header_rules.py` | names that are page labels, amounts, dates or summary labels are rejected; `payable to`; the line above an address; labels stacked over values; names chosen only by position score below the review threshold |
 | `tests/test_layout_lines.py` | a sidebar offset by half a line does not merge the rows beside it; bullets join their own row |
 | `tests/test_openai_compat.py` | the OpenAI-compatible adapter on mocked Groq replies: JSON-mode fallback, 429 + Retry-After, refused (too large) requests, invalid JSON, timeouts, missing key, fall-over to Ollama, and the key never in errors, attempts or logs |
+| `tests/test_vision_ocr.py` | the optional image model on OCR disputes: it may only pick one of the two engines' readings, a failing or rate-limited image model leaves the dispute (and the number) refused, the rules alone never call it, and it is off unless configured |
 | `tests/test_ocr_cross_check.py` | the second OCR engine: number boundaries, picking the reading both engines share, disagreement refusing a number, agreement trusting one |
 | `tests/test_providers.py` | provider rotation with fake providers (health, 429, timeouts, schema failures, cooldown), model values grounded or dropped, merge (agreement, disagreement, description alignment), a model filling lines the rules missed, malformed model output |
 | `tests/test_schema.py` | migrations: the brief's columns exist, money columns are `NUMERIC` |
@@ -272,6 +273,21 @@ Every model sits behind an adapter (`app/adapters/`), and the set of models is c
 
 Either provider works on its own; neither is needed for `docker compose up`.
 
+**When the model runs (`LLM_MODE`).** Setting `LLM_PROVIDERS` alone does not send the samples to the
+model: the default `LLM_MODE=on_demand` reads every bill with the rules and the model runs only when
+the bill page's "Check with model" button asks for that one bill (this keeps a free tier under its
+rate limit). Set `LLM_MODE=auto` to send every bill to the model as it is processed, as in the
+commands below.
+
+**Image model for scans (optional).** `OPENAI_COMPAT_VISION_MODEL` names a model on the same
+OpenAI-compatible endpoint that can read images. On a scanned page it gets the page image with the
+words the two OCR engines read differently marked, and copies what is printed there. It is not shown
+the engines' readings, and its reading is used only when it equals one of them, so two independent
+readers agree on the characters. A reading neither engine produced is never used: the word stays
+disputed and a number made of it stays null. The review reason
+`pageN:ocr_disputes_settled_by_model_X_of_Y` says how many it settled. Off by default; the committed
+results do not use it.
+
 **Groq (hosted, fast).** Groq is used through its OpenAI-compatible endpoint with the adapter above,
 not a vendor SDK: SDKs retry 429/5xx on their own, which would hide a failing provider from the
 router and delay the fall-over. Nothing to install. Put the key in `.env` (git-ignored), never in a
@@ -280,6 +296,7 @@ committed file:
 ```bash
 # .env
 LLM_PROVIDERS=openai_compat,ollama           # or just openai_compat
+LLM_MODE=auto                                 # every bill goes to the model (default: on demand)
 OPENAI_COMPAT_BASE_URL=https://api.groq.com/openai/v1
 OPENAI_COMPAT_MODEL=<a model id from your Groq console>
 OPENAI_COMPAT_LABEL=groq                      # the name shown in processing_runs.providers_tried
@@ -291,20 +308,20 @@ Then run `docker compose up` (add `--profile llm` to also start the local Ollama
 adapter asks for structured output (`json_schema`) and, if the model does not support it, switches to
 JSON mode for the rest of the run. Groq's free tier limits tokens per minute, so a long bill may get a
 429 or a "request too large": see rotation below. For on-premise use, the same three variables point
-at a vLLM or LM Studio server; the code does not change. *The Groq path is covered by mocked tests
-only; it has not been run against the live Groq API from this repo.*
+at a vLLM or LM Studio server; the code does not change. The Groq path has been run live on the
+samples and is covered by mocked tests; the committed `results/` come from the keyless default run.
 
 **Ollama (local).**
 
 ```bash
 # local model in Docker (downloads ~2 GB once; the api waits for it before processing)
-LLM_PROVIDERS=ollama docker compose --profile llm up --build
+LLM_PROVIDERS=ollama LLM_MODE=auto docker compose --profile llm up --build
 
 # an Ollama already running on the host
-LLM_PROVIDERS=ollama OLLAMA_BASE_URL=http://host.docker.internal:11434 docker compose up
+LLM_PROVIDERS=ollama LLM_MODE=auto OLLAMA_BASE_URL=http://host.docker.internal:11434 docker compose up
 
 # a self-hosted OpenAI-compatible server (vLLM on-prem: just a different base URL, no key)
-LLM_PROVIDERS=openai_compat OPENAI_COMPAT_BASE_URL=http://vllm.internal:8000/v1 \
+LLM_PROVIDERS=openai_compat LLM_MODE=auto OPENAI_COMPAT_BASE_URL=http://vllm.internal:8000/v1 \
   OPENAI_COMPAT_MODEL=qwen2.5-7b-instruct docker compose up
 ```
 

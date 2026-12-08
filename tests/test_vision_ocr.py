@@ -163,9 +163,11 @@ def test_the_rules_alone_never_call_the_image_model(tmp_path):
 # -- configuration and the request ----------------------------------------------------------
 
 def test_the_image_model_is_optional_configuration():
-    assert build_vision_provider(Settings(llm_providers="")) is None
+    # Pass every setting the check depends on: a developer's .env must not decide the result.
+    assert build_vision_provider(Settings(llm_providers="", openai_compat_vision_model="")) is None
     assert build_vision_provider(Settings(llm_providers="openai_compat", openai_compat_base_url=GROQ,
-                                          openai_compat_model="openai/gpt-oss-120b")) is None
+                                          openai_compat_model="openai/gpt-oss-120b",
+                                          openai_compat_vision_model="")) is None
     p = build_vision_provider(Settings(llm_providers="openai_compat,ollama", openai_compat_base_url=GROQ,
                                        openai_compat_model="openai/gpt-oss-120b", openai_compat_api_key=KEY,
                                        openai_compat_label="groq", openai_compat_vision_model="qwen/qwen3.8-27b"))
