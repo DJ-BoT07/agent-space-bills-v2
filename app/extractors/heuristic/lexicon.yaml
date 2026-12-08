@@ -72,8 +72,9 @@ header:
     - vertragskonto
     - '(?<!bank\s)(?<!bank)account'
   recipient_name:
-    - customer(?!\s*(no|nr|number|id|#))
-    - client(?!\s*(no|nr|number|id|#))
+    # not 'Customer Service' / 'customer care' / 'service client': a phrase, not a label + name
+    - customer(?!\s*(no|nr|number|id|#|service|care|support))
+    - (?<!service\s)client(?!\s*(no|nr|number|id|#|service|care|support))
     - kunde(?!n)
     - bill\s*to
     - name

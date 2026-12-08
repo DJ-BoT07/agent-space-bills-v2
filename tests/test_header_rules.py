@@ -127,3 +127,14 @@ def test_a_value_far_below_its_label_is_not_taken():
     # a date three text heights under a label is another block, not the label's value
     doc = page_of([(40, 100, "Issue date", 8), (40, 160, "02 Dec 2026", 8)])
     assert extract_header(doc, LEX, [])["document_date"].value is None
+
+
+def test_customer_service_is_not_a_customer_label():
+    # 'call Customer Service' in a footer: 'Service' is not the customer's name
+    doc = page_of([
+        (40, 40, "Your invoice", 12),
+        (40, 700, "For questions regarding your invoice please call Customer Service", 8),
+        (40, 712, "or contact customer care. Service client: 1-800-000-0000", 8),
+    ])
+    h = extract_header(doc, LEX, [])
+    assert h["recipient_name"].value not in ("Service", "care.", "care", "1-800-000-0000")
