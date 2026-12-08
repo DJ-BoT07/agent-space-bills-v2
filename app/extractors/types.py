@@ -4,9 +4,9 @@ came from, so the verifier can check it against the page and draw its box."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Literal, Protocol
+from typing import Literal
 
-from app.layout.types import DocLayout, Word
+from app.layout.types import Word
 
 
 @dataclass
@@ -84,8 +84,3 @@ HEADER_KEYS = (
     "recipient_id", "currency", "billing_period_start", "billing_period_end", "due_date",
 )
 
-
-class Extractor(Protocol):
-    name: str
-
-    def extract(self, doc: DocLayout) -> CandidateDocument: ...

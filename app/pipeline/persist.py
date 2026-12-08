@@ -77,7 +77,3 @@ def save_document(result: DocumentResult, fields: dict[str, FieldRecord], *, sha
             ))
         return row.id
 
-
-def find_header_id(sha256: str) -> uuid.UUID | None:
-    with session_scope() as s:
-        return s.scalar(select(DocumentHeader.id).where(DocumentHeader.file_sha256 == sha256))

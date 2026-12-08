@@ -295,7 +295,7 @@ class Assembler:
             balance_checks = [self._parse_amount(a, None, base) for a in forwards]
         header.adjustment_1, header.adjustment_1_unit, _ = self._sum_kind("previous_balance", "adjustment_1", base)
 
-        adj2, unit2, pays = self._sum_kind("payment", "adjustment_2", base)
+        adj2, unit2, _ = self._sum_kind("payment", "adjustment_2", base)
         if adj2 is not None and adj2 > 0:
             adj2 = -adj2  # payments are stored negative (brief); the printed sign is recorded
             self.reasons.append("payment_sign_inferred")

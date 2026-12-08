@@ -7,7 +7,6 @@ cards sit side by side) holding a title, an optional `Code X`, an optional
 
 from __future__ import annotations
 
-from statistics import median
 
 from app.extractors.heuristic.lexicon import Lexicon, TextRun
 from app.extractors.heuristic.table import is_summary_label

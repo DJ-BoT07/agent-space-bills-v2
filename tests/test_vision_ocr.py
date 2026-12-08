@@ -3,7 +3,6 @@ of the two OCR engines, never put its own reading on the bill. No network, no re
 
 from decimal import Decimal
 
-import pytest
 from PIL import Image
 
 import app.adapters.openai_compat as oc
@@ -28,8 +27,7 @@ def ocr_word(i, text, x0, top, check="agree", alts=(), other=(), conf=0.9):
 def scan(tmp_path, words) -> DocLayout:
     img = tmp_path / "page-1.png"
     Image.new("L", (int(W), int(H)), 255).save(img)
-    page = PageLayout(page=1, width=W, height=H, words=words, source="ocr", image_path=img,
-                      image_width_px=int(W), image_height_px=int(H))
+    page = PageLayout(page=1, width=W, height=H, words=words, source="ocr", image_path=img)
     page.lines = group_lines(words, 1)
     return DocLayout(source_file="t.pdf", sha256="t", pages=[page])
 

@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from statistics import median
 
-from app.extractors.heuristic.lexicon import Lexicon, TextRun
+from app.extractors.heuristic.lexicon import Lexicon
 from app.extractors.heuristic.table import is_summary_label
 from app.extractors.types import CandidateAmount, CandidateLine, CandidateTax, Cited
 from app.layout.lines import median_height

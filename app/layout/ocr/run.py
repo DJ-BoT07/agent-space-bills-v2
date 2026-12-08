@@ -80,7 +80,7 @@ def ocr_image(img: Image.Image, page: int, image_out: Path) -> PageLayout:
     cv2.imwrite(str(image_out), level)
     h, w = level.shape
     layout = PageLayout(page=page, width=float(w), height=float(h), words=words, source="ocr",
-                        image_path=image_out, image_width_px=w, image_height_px=h)
+                        image_path=image_out)
     layout.quality_flags.extend(flags)
     layout.lines = group_lines(words, page)
     if abs(angle) >= 0.5:

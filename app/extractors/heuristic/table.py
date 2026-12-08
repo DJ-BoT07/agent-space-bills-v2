@@ -108,12 +108,6 @@ def _money_like(word: Word, locale: Locale) -> bool:
     return p is not None and p.decimals >= 1
 
 
-@dataclass
-class RowResult:
-    line: CandidateLine | None = None
-    checkpoint: CandidateAmount | None = None
-
-
 class TableParser:
     def __init__(self, header: TableHeader, page: PageLayout, lex: Lexicon, locale: Locale):
         self.h = header

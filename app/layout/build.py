@@ -66,7 +66,7 @@ def build_layout(path: Path, sha256: str, kind: str, cache_dir: Path) -> DocLayo
     pages: list[PageLayout] = []
     if kind == "pdf":
         images = render_pdf_pages(path, out_dir)
-        for (width, height, words), (img_path, img_w, img_h) in zip(read_pdf_words(path), images):
+        for (width, height, words), (img_path, _, _) in zip(read_pdf_words(path), images):
             n = len(pages) + 1
             flags = text_layer_flags(words)
             if flags:
@@ -74,13 +74,13 @@ def build_layout(path: Path, sha256: str, kind: str, cache_dir: Path) -> DocLayo
                     page = ocr_page(path, n, "pdf", out_dir)  # replaces page-<n>.png with the deskewed scan
                 except OcrUnavailable:
                     page = PageLayout(page=n, width=width, height=height, words=[], source="ocr")
-                    page.image_path, page.image_width_px, page.image_height_px = img_path, img_w, img_h
+                    page.image_path = img_path
                     flags = flags + ["ocr_unavailable"]
                 page.quality_flags = flags + page.quality_flags
             else:
                 page = PageLayout(page=n, width=width, height=height, words=words)
                 page.lines = group_lines(words, n)
-                page.image_path, page.image_width_px, page.image_height_px = img_path, img_w, img_h
+                page.image_path = img_path
                 if verify_layer:
                     page = _verify_text_layer(page, path, n, out_dir)
             pages.append(page)
@@ -91,7 +91,7 @@ def build_layout(path: Path, sha256: str, kind: str, cache_dir: Path) -> DocLayo
             page.quality_flags.insert(0, "image_input")
         except OcrUnavailable:
             page = PageLayout(page=1, width=img_w, height=img_h, words=[], source="ocr")
-            page.image_path, page.image_width_px, page.image_height_px = img_path, img_w, img_h
+            page.image_path = img_path
             page.quality_flags = ["ocr_unavailable"]
         pages.append(page)
     return DocLayout(source_file=path.name, sha256=sha256, pages=pages)

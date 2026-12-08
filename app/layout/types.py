@@ -90,8 +90,6 @@ class PageLayout:
     lines: list[Line] = field(default_factory=list)
     source: Source = "text_layer"
     image_path: Path | None = None
-    image_width_px: int | None = None
-    image_height_px: int | None = None
     quality_flags: list[str] = field(default_factory=list)
 
 
