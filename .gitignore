@@ -38,3 +38,6 @@ results/uploads/
 docs/email-draft.md
 docs/loom-script.md
 web/*.tsbuildinfo
+
+# chat transcripts (not deliverables)
+*.jsonl
