@@ -138,3 +138,16 @@ def test_customer_service_is_not_a_customer_label():
     ])
     h = extract_header(doc, LEX, [])
     assert h["recipient_name"].value not in ("Service", "care.", "care", "1-800-000-0000")
+
+
+def test_a_line_of_only_separator_marks_does_not_crash():
+    # OCR of a screenshot often reads stray rules or icons as '|' or '·' on a line of their own
+    doc = page_of([
+        (40, 40, "Your invoice", 12),
+        (40, 100, "| ·", 9),
+        (40, 120, "Customer", 9),
+        (40, 131, "|", 9),
+        (60, 680, "Jane Doe", 9), (60, 690, "17 HARBOR RD", 9), (60, 700, "SPRINGFIELD, IL 62701", 9),
+    ])
+    h = extract_header(doc, LEX, [])
+    assert h["recipient_name"].value in (None, "Jane Doe")

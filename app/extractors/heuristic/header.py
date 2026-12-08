@@ -261,9 +261,10 @@ def _name_above_address(lines: list[Line], page_width: float, lex: Lexicon, reje
     """A name line, then a street line starting with a house number, then a line holding a
     postcode, all left-aligned in one column (lines of other columns in between are skipped)."""
     for k, ln in enumerate(lines):
-        if not ln.words:
+        segs = segments(ln, page_width)
+        if not segs:  # nothing but separator marks ('|', '·'), common in OCR of screenshots
             continue
-        name = segments(ln, page_width)[0]
+        name = segs[0]
         h = max(w.height for w in name) or 1.0
         col = [x for x in lines[k + 1:k + 6]
                if x.words and abs(x.words[0].x0 - name[0].x0) < 0.02 * page_width][:2]
@@ -298,7 +299,7 @@ def find_issuer_by_phrase(lines: list[Line], page_width: float, lex: Lexicon, re
             words = strip_separators(run.words_between(end))
             if not words:
                 nxt = next((x for x in lines[idx + 1: idx + 3] if x.page == ln.page), None)
-                words = segments(nxt, page_width)[0] if nxt is not None else []
+                words = next(iter(segments(nxt, page_width)), []) if nxt is not None else []
             name: list[Word] = []
             for w in words[:8]:
                 name.append(w)
