@@ -89,9 +89,10 @@ def cross_check(words: list[Word], lines: list[tuple[float, float, float, float,
             if match:
                 break
         if match:
-            w.text, w.conf, w.ocr_check = match[0], round(match[1], 3), "agree"
+            w.text, w.conf, w.ocr_check, w.ocr_check_by = match[0], round(match[1], 3), "agree", "rapidocr"
             counts["agree"] += 1
         else:
             w.ocr_check = "disagree"
+            w.ocr_other = [ln[4] for ln in covering]  # kept so a third reader can side with one engine
             counts["disagree"] += 1
     return counts

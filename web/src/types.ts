@@ -101,6 +101,8 @@ export interface ModelCheck {
   differences?: { field: string; rules: string; model: string }[];
   notes?: string[];
   attempts: ModelAttempt[];
+  /** Disputed OCR words shown to the image-reading model, and how many it settled. */
+  ocr_words?: { asked: number; settled: number; no_match: number; unread: number } | null;
 }
 
 /** The model's plain-language explanation of a bill's review reasons. */

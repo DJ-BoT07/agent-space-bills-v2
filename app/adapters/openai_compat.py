@@ -95,6 +95,15 @@ class OpenAICompatProvider:
         return True
 
     def extract_json(self, system: str, user: str, schema: dict, timeout_s: float) -> dict:
+        return self._extract(system, user, schema, timeout_s)
+
+    def extract_json_with_images(self, system: str, user: str, images: list[str], schema: dict,
+                                 timeout_s: float) -> dict:
+        """The same, with page images (data: URLs) for a model that reads images."""
+        content = [{"type": "text", "text": user}] + [{"type": "image_url", "image_url": {"url": u}} for u in images]
+        return self._extract(system, content, schema, timeout_s)
+
+    def _extract(self, system: str, user: str | list, schema: dict, timeout_s: float) -> dict:
         timeout = self.timeout_s or timeout_s
         # JSON mode only promises *some* JSON object: without the schema in the prompt a model
         # invents its own keys. So the json_object request carries the schema as text.

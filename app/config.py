@@ -41,6 +41,10 @@ class Settings(BaseSettings):
     openai_compat_api_key: SecretStr = Field(default=SecretStr(""))
     openai_compat_model: str = ""
     openai_compat_label: str = ""  # name in the audit trail, e.g. "groq"
+    # A model on the same endpoint that reads images (e.g. Groq's qwen/qwen3.8-27b). When set, a
+    # model check first shows it the page image and asks it to read the words the two OCR engines
+    # read differently; it can only side with one of them, never add its own reading. Empty = off.
+    openai_compat_vision_model: str = ""
     openai_compat_timeout_s: float | None = None  # overrides provider_timeout_s for this provider
     openai_compat_reasoning_effort: str = ""  # e.g. "low" for gpt-oss; empty = not sent
     openai_compat_rate_limit_wait_s: float = 0.0  # wait out a 429 whose Retry-After is this short

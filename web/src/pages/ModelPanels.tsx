@@ -97,6 +97,15 @@ export function ModelView({ mc }: { mc: ModelCheck | null | undefined }) {
         </p>
       ) : <p className="error">No model answered.</p>}
       <div className="msummary">{summarise(mc).map((s, i) => <p key={i}>{s}</p>)}</div>
+      {mc.ocr_words && (
+        <p className="small">
+          <Info size={12} /> The two OCR engines read {plural(mc.ocr_words.asked, "word")} differently on this scan. An
+          image-reading model looked at the page and sided with one engine on {mc.ocr_words.settled}
+          {mc.ocr_words.no_match > 0 && <>; on {mc.ocr_words.no_match} it read something neither engine read, so those stay unread</>}
+          {mc.ocr_words.unread > 0 && <>; it could not read {mc.ocr_words.unread}</>}.
+          Values made of settled words keep a low OCR confidence, so a person still confirms them.
+        </p>
+      )}
       {(mc.notes ?? []).filter((n) => n.startsWith("model_answer_incomplete:")).map((n) => (
         <p key={n} className="muted small">
           <Info size={12} /> The model's answer left out: {n.split(":")[1].split(",").map((k) => k.replace(/_/g, " ")).join(", ")}.

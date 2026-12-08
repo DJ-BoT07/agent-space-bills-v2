@@ -8,11 +8,13 @@ from __future__ import annotations
 
 import re
 import threading
+import time
 from dataclasses import dataclass, field
 from decimal import Decimal
 from pathlib import Path
 
-from app.adapters.router import ProviderRouter
+from app.adapters.base import ProviderError, SchemaInvalid
+from app.adapters.router import ProviderRouter, build_vision_provider
 from app.config import get_settings
 from app.extractors.heuristic import HeuristicExtractor
 from app.extractors.llm import LlmExtractor
@@ -56,20 +58,59 @@ def get_router() -> ProviderRouter:
         return _ROUTER
 
 
+_VISION = None  # (provider,) once built; a 1-tuple so "not configured" (None) is cached too
+
+
+def get_vision_provider():
+    global _VISION
+    with _ROUTER_LOCK:
+        if _VISION is None:
+            _VISION = (build_vision_provider(get_settings()),)
+        return _VISION[0]
+
+
+def settle_ocr_disputes(layout: DocLayout, provider) -> list[dict]:
+    """Show OCR'd pages with disputed words to the image-reading model (see layout/ocr/vision).
+    Never fails the document: an error is recorded as a failed attempt and the words stay
+    disputed. Returns the attempt, for processing_runs.providers_tried."""
+    if provider is None or not any(w.ocr_check == "disagree" for p in layout.pages for w in p.words):
+        return []
+    from app.layout.ocr.vision import resolve_disputes
+
+    started = time.monotonic()
+    ms = lambda: int((time.monotonic() - started) * 1000)  # noqa: E731
+    if not provider.health():
+        return [{"name": provider.name, "ok": False, "error": getattr(provider, "health_error", None)
+                 or "unavailable", "ms": 0}]
+    try:
+        out = resolve_disputes(layout, provider, get_settings().provider_timeout_s)
+    except (ProviderError, SchemaInvalid) as exc:
+        return [{"name": provider.name, "ok": False, "error": str(exc)[:300], "ms": ms()}]
+    except Exception as exc:  # noqa: BLE001 - a third reader is a help, never a dependency
+        return [{"name": provider.name, "ok": False, "error": f"{type(exc).__name__}: {exc}"[:300], "ms": ms()}]
+    return [{"name": provider.name, "ok": True, "error": None, "ms": ms(),
+             "ocr_words": {"asked": out.asked, "settled": out.sided, "no_match": out.no_match, "unread": out.unread}}]
+
+
 def extract_candidates(layout: DocLayout, router: ProviderRouter | None = None,
-                       use_model: bool = True, on_request: bool = False) -> Extraction:
+                       use_model: bool = True, on_request: bool = False, vision=None) -> Extraction:
     """The heuristic extractor always runs. If LLM_PROVIDERS is set and use_model, the first
     provider that answers runs too, and the two proposals are merged (agreement corroborates,
     disagreement flags). If every provider fails, the heuristic result stands with
     'llm_unavailable'. on_request: a person asked for the model on this document."""
-    heuristic = HeuristicExtractor().extract(layout)
     router = router if router is not None else get_router()
-    if not use_model or not router or not any(p.words for p in layout.pages):
+    asking = use_model and bool(router) and any(p.words for p in layout.pages)
+    vision_attempts: list[dict] = []
+    if asking:  # before the rules: they and the text model then read the settled words
+        vision_attempts = settle_ocr_disputes(layout, vision if vision is not None else get_vision_provider())
+    heuristic = HeuristicExtractor().extract(layout)
+    if not asking:
         return Extraction(candidate=heuristic, extractors_used=["heuristic"])
     settings = get_settings()
     missing = [k for k in HEADER_KEYS if not heuristic.header.get(k)]  # what the rules left null
     name, model_cand, attempts = router.run(
         lambda p: LlmExtractor(p, settings.provider_timeout_s).extract(layout, missing), on_request=on_request)
+    attempts = vision_attempts + attempts
     if model_cand is None:
         return Extraction(candidate=heuristic, extractors_used=["heuristic"], providers_tried=attempts,
                           notes=["llm_unavailable"], model_asked=True)
@@ -85,7 +126,8 @@ def model_check(ex: Extraction) -> dict | None:
     read differently, which only it found. None when no model was asked."""
     if not ex.model_asked:
         return None
-    ok = next((a for a in ex.providers_tried if a.get("ok")), None)
+    ok = next((a for a in ex.providers_tried if a.get("ok") and a.get("name") == ex.model), None)
+    vision = next((a for a in ex.providers_tried if "ocr_words" in a), None)
     filled = sorted(n.split(":", 1)[1] for n in ex.notes if n.startswith("from_model:"))
     filled += [n for n in ex.notes if n.startswith("line_items_from_model:")]
     differences = []  # "extractor_disagreement:<key>: rules '<a>' vs model '<b>'"
@@ -102,6 +144,7 @@ def model_check(ex: Extraction) -> dict | None:
         "differences": differences,
         "notes": ex.model_notes,  # e.g. 'model_answer_incomplete:line_items' (sections it left out)
         "attempts": ex.providers_tried,
+        "ocr_words": vision["ocr_words"] if vision else None,  # disputed OCR words the image model settled
     }
 
 

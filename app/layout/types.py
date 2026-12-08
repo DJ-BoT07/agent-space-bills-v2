@@ -29,6 +29,8 @@ class Word:
     size: float | None = None  # font size when known
     alts: list[tuple[str, float]] = field(default_factory=list)  # other OCR readings of this box
     ocr_check: str | None = None  # "agree" | "disagree" with the second OCR engine; None = unchecked
+    ocr_check_by: str | None = None  # which reader settled the check: "rapidocr" or "vision:<model>"
+    ocr_other: list[str] = field(default_factory=list)  # the second engine's text around a disputed word
 
     @property
     def bbox(self) -> tuple[float, float, float, float]:
