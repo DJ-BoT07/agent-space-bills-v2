@@ -1,0 +1,97 @@
+# `docker compose up` on a clean clone needs no .env: every variable has a default.
+# The database credentials below are local-only and never leave this compose network.
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-bills}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bills}
+      POSTGRES_DB: ${POSTGRES_DB:-bills}
+    ports:
+      - "${DB_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bills} -d ${POSTGRES_DB:-bills}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://bills:bills@db:5432/bills}
+      SAMPLES_DIR: /app/samples
+      RESULTS_DIR: /app/results
+      UPLOADS_DIR: /app/uploads
+      CACHE_DIR: /app/cache
+      PROCESS_ON_START: ${PROCESS_ON_START:-true}
+      REVIEW_THRESHOLD: ${REVIEW_THRESHOLD:-0.80}
+      OCR_ENGINE: ${OCR_ENGINE:-tesseract}
+      OCR_LANGS: ${OCR_LANGS:-eng+deu+fra}
+      OCR_MIN_NUMERIC_CONF: ${OCR_MIN_NUMERIC_CONF:-70}
+      OCR_SECOND_ENGINE: ${OCR_SECOND_ENGINE:-rapidocr}
+      LAYOUT_VERIFY_TEXT_LAYER: ${LAYOUT_VERIFY_TEXT_LAYER:-false}
+      LLM_PROVIDERS: ${LLM_PROVIDERS:-}
+      LLM_MODE: ${LLM_MODE:-}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+      OPENAI_COMPAT_BASE_URL: ${OPENAI_COMPAT_BASE_URL:-}
+      OPENAI_COMPAT_API_KEY: ${OPENAI_COMPAT_API_KEY:-}
+      OPENAI_COMPAT_MODEL: ${OPENAI_COMPAT_MODEL:-}
+      OPENAI_COMPAT_LABEL: ${OPENAI_COMPAT_LABEL:-}
+      OPENAI_COMPAT_TIMEOUT_S: ${OPENAI_COMPAT_TIMEOUT_S:-}
+      OPENAI_COMPAT_REASONING_EFFORT: ${OPENAI_COMPAT_REASONING_EFFORT:-}
+      OPENAI_COMPAT_RATE_LIMIT_WAIT_S: ${OPENAI_COMPAT_RATE_LIMIT_WAIT_S:-}
+      PROVIDER_TIMEOUT_S: ${PROVIDER_TIMEOUT_S:-300}
+      PROVIDER_COOLDOWN_S: ${PROVIDER_COOLDOWN_S:-300}
+      PROVIDER_STARTUP_WAIT_S: ${PROVIDER_STARTUP_WAIT_S:-900}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"  # reach an Ollama already running on the host (Linux too)
+    volumes:
+      - ./samples:/app/samples:ro
+      - ./results:/app/results
+      - uploads:/app/uploads
+      - cache:/app/cache
+
+  web:  # review UI on http://localhost:8088 (nginx serves the React build and proxies /api)
+    build: ./web
+    depends_on:
+      - api
+    ports:
+      - "${WEB_PORT:-8088}:80"
+
+  # --- optional local model: LLM_PROVIDERS=ollama docker compose --profile llm up ---------------
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["llm"]
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  ollama-init:  # one-shot model download; the api waits for the model (PROVIDER_STARTUP_WAIT_S)
+    image: ollama/ollama:latest
+    profiles: ["llm"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["ollama", "pull", "${OLLAMA_MODEL:-qwen2.5:3b}"]
+    restart: "no"
+
+volumes:
+  pgdata:
+  uploads:
+  cache:
+  ollama:
