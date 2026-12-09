@@ -124,6 +124,7 @@ def resolve_disputes(doc: DocLayout, provider, timeout_s: float) -> VisionOutcom
         sided = 0
         for w in words:
             reading = answers.get(w.id)
+            w.ocr_vision = reading.strip() if isinstance(reading, str) else ""
             if not isinstance(reading, str) or not reading.strip():
                 out.unread += 1
                 continue

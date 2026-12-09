@@ -87,6 +87,8 @@ def get_document(doc_id: str) -> dict:
         result["id"] = str(h.id)
         result["origin"] = h.origin  # 'upload' bills can be deleted from the UI
         result["pages"] = pages
+        comparison = page_dir / "ocr-comparison.json"  # what each OCR reader read (scanned pages only)
+        result["ocr"] = json.loads(comparison.read_text(encoding="utf-8")) if comparison.is_file() else None
         result["fields"] = [
             {"key": f.field_name, "value": f.value_text, "confidence": str(f.confidence), "page": f.page,
              "bbox": f.bbox, "text_span": f.text_span, "extractor": f.extractor, "signals": f.signals}
@@ -173,10 +175,29 @@ def _process(path: Path, origin: str, use_model: bool | None = None) -> dict:
     return {"id": str(doc_id), **result.model_dump(mode="json")}
 
 
+@router.get("/progress/{token}")
+def get_progress(token: str) -> dict:
+    """How far the upload sent with ?progress=<token> has got (see pipeline/progress.py)."""
+    from app.pipeline import progress
+
+    entry = progress.get(token) if progress.valid(token) else None
+    if entry is None:
+        raise HTTPException(404, "no upload with this progress token")
+    return entry
+
+
 @router.post("/documents", status_code=201)
-def upload(file: UploadFile) -> dict:
+def upload(file: UploadFile, progress: str | None = None) -> dict:
     # a plain 'def' route: FastAPI runs it in a worker thread, so OCR / a model call does not
     # block the event loop (and /api/health keeps answering)
+    from app.pipeline import progress as progress_
+
+    with progress_.track(progress):
+        progress_.step("file", "Checking the file type and size")
+        return _upload(file)
+
+
+def _upload(file: UploadFile) -> dict:
     data = file.file.read(MAX_BYTES + 1)
     if len(data) > MAX_BYTES:
         raise HTTPException(413, f"file larger than {MAX_BYTES} bytes")
@@ -235,6 +256,47 @@ def delete_document(doc_id: str) -> None:
     page_dir = settings.cache_dir / sha
     if not shared and sha and _inside(page_dir, settings.cache_dir) and page_dir.is_dir():
         shutil.rmtree(page_dir, ignore_errors=True)
+
+
+MAX_OCR_CHECK_PAGES = 12  # about 10-15 s a page: a long statement would outlast the request
+
+
+@router.post("/documents/{doc_id}/ocr-comparison")
+def run_ocr_comparison(doc_id: str) -> dict:
+    """Run Tesseract and RapidOCR on a text-layer PDF's pages and compare them with its text
+    (scanned bills get their comparison while they are read). Nothing about the bill's result
+    changes. Kept until the file is reprocessed into a different reading."""
+    from app.layout.build import OcrUnavailable, ocr_page
+    from app.layout.pdf_text import read_pdf_words
+    from app.layout.types import PageLayout
+    from app.output import ocr_comparison
+
+    settings = get_settings()
+    with session_scope() as s:
+        h = _header(s, doc_id)
+        stored, sha = h.storage_path, h.file_sha256
+        boxes = {f.field_name: (f.page, f.bbox) for f in
+                 s.scalars(select(FieldConfidence).where(FieldConfidence.header_id == h.id)).all() if f.page and f.bbox}
+    if not stored or not Path(stored).is_file():
+        raise HTTPException(410, "the original file is no longer available")
+    path = Path(stored)
+    if not path.read_bytes()[:5].startswith(b"%PDF"):
+        raise HTTPException(409, "this file is an image: it was read by OCR, and its comparison is made then")
+    text_pages = [PageLayout(page=i + 1, width=w, height=ht, words=words)
+                  for i, (w, ht, words) in enumerate(read_pdf_words(path))]
+    pages = [p for p in text_pages if p.words][:MAX_OCR_CHECK_PAGES]
+    if not pages:
+        raise HTTPException(409, "this PDF has no text layer: it was read by OCR, and its comparison is made then")
+    out_dir = settings.cache_dir / sha / "ocr-check"  # not the page images the UI shows
+    try:
+        ocr_pages = [ocr_page(path, p.page, "pdf", out_dir) for p in pages]
+    except OcrUnavailable as exc:
+        raise HTTPException(503, f"OCR is not available: {exc}") from None
+    comparison = ocr_comparison.build_text_layer_check(text_pages, ocr_pages, boxes)
+    if len([p for p in text_pages if p.words]) > MAX_OCR_CHECK_PAGES:
+        comparison["note"] = f"only the first {MAX_OCR_CHECK_PAGES} pages were compared"
+    ocr_comparison.write(settings.cache_dir / sha / ocr_comparison.FILE_NAME, comparison)
+    return comparison
 
 
 @router.post("/documents/{doc_id}/reprocess")

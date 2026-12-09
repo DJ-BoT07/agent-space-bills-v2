@@ -36,6 +36,7 @@ class FieldRecord:
     extractor: str | None = None
     line_number: int | None = None
     confidence: Decimal = Decimal("0")
+    word_ids: list[str] = field(default_factory=list)  # the printed words the value was read from
 
 
 @dataclass
@@ -115,6 +116,7 @@ class Assembler:
             text_span=" | ".join(c.value for c in citeds if c.value) or None,
             extractor=self.cand.extractor,
             line_number=line_number,
+            word_ids=[w.id for w in words],
         )
 
     def _grounded(self, key: str, cited: Cited, allow_part: bool = False) -> bool:

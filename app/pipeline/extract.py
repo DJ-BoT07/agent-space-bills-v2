@@ -23,6 +23,7 @@ from app.extractors.types import HEADER_KEYS, CandidateDocument
 from app.layout.build import build_layout
 from app.layout.types import DocLayout
 from app.output.schema import DocumentResult, Provenance
+from app.pipeline import progress
 from app.pipeline.assemble import Assembler, FieldRecord
 from app.pipeline.ingest import ingest
 from app.verify.reconcile import corroboration, reconcile
@@ -88,7 +89,7 @@ def settle_ocr_disputes(layout: DocLayout, provider) -> list[dict]:
         return [{"name": provider.name, "ok": False, "error": str(exc)[:300], "ms": ms()}]
     except Exception as exc:  # noqa: BLE001 - a third reader is a help, never a dependency
         return [{"name": provider.name, "ok": False, "error": f"{type(exc).__name__}: {exc}"[:300], "ms": ms()}]
-    return [{"name": provider.name, "ok": True, "error": None, "ms": ms(),
+    return [{"name": provider.name, "ok": True, "error": None, "ms": ms(), "model": getattr(provider, "model", None),
              "ocr_words": {"asked": out.asked, "settled": out.sided, "no_match": out.no_match, "unread": out.unread}}]
 
 
@@ -102,12 +103,15 @@ def extract_candidates(layout: DocLayout, router: ProviderRouter | None = None,
     asking = use_model and bool(router) and any(p.words for p in layout.pages)
     vision_attempts: list[dict] = []
     if asking:  # before the rules: they and the text model then read the settled words
+        progress.step("extract", "Image model: checking the words the OCR engines read differently", fraction=0.05)
         vision_attempts = settle_ocr_disputes(layout, vision if vision is not None else get_vision_provider())
+    progress.step("extract", "Rules: header, charge lines, taxes and totals", fraction=0.3 if asking else 0.2)
     heuristic = HeuristicExtractor().extract(layout)
     if not asking:
         return Extraction(candidate=heuristic, extractors_used=["heuristic"])
     settings = get_settings()
     missing = [k for k in HEADER_KEYS if not heuristic.header.get(k)]  # what the rules left null
+    progress.step("extract", "AI model: reading the bill independently", fraction=0.45)
     name, model_cand, attempts = router.run(
         lambda p: LlmExtractor(p, settings.provider_timeout_s).extract(layout, missing), on_request=on_request)
     attempts = vision_attempts + attempts

@@ -7,6 +7,7 @@ import { Logo } from "./landing/parts";
 import DocumentsPage, { type Filter } from "./pages/DocumentsPage";
 import DocumentPage from "./pages/DocumentPage";
 import LandingPage from "./pages/LandingPage";
+import UploadProgress from "./UploadProgress";
 
 // Hash routing keeps the static build servable by any web server: #/ (landing), #/bills?f=review, #/doc/<id>.
 function useRoute(): string {
@@ -104,13 +105,14 @@ function Sidebar({ active }: { active: Filter | null }) {
 export default function App() {
   const route = useRoute();
   const doc = route.match(/^#\/doc\/([0-9a-f-]+)/);
-  if (!doc && !route.startsWith("#/bills")) return <LandingPage />;
+  if (!doc && !route.startsWith("#/bills")) return <><LandingPage /><UploadProgress /></>;
   const f = (new URLSearchParams(route.split("?")[1] ?? "").get("f") as Filter | null) ?? "all";
   const filter: Filter = ["all", "review", "valid", "failed"].includes(f) ? f : "all";
   return (
     <div className="shell">
       <Sidebar active={doc ? null : filter} />
       {doc ? <DocumentPage id={doc[1]} /> : <DocumentsPage filter={filter} />}
+      <UploadProgress />
     </div>
   );
 }

@@ -30,7 +30,9 @@ class Word:
     alts: list[tuple[str, float]] = field(default_factory=list)  # other OCR readings of this box
     ocr_check: str | None = None  # "agree" | "disagree" with the second OCR engine; None = unchecked
     ocr_check_by: str | None = None  # which reader settled the check: "rapidocr" or "vision:<model>"
-    ocr_other: list[str] = field(default_factory=list)  # the second engine's text around a disputed word
+    ocr_other: list[str] = field(default_factory=list)  # the second engine's text around this word
+    tesseract: list[tuple[str, float]] = field(default_factory=list)  # Tesseract's readings as read, before any check
+    ocr_vision: str | None = None  # the image model's reading when it was asked ("" = it could not read it)
 
     @property
     def bbox(self) -> tuple[float, float, float, float]:

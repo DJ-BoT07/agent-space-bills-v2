@@ -79,6 +79,7 @@ def cross_check(words: list[Word], lines: list[tuple[float, float, float, float,
         if not covering:
             counts["unchecked"] += 1
             continue
+        w.ocr_other = [ln[4] for ln in covering]  # kept so a third reader can side with one engine
         readings = [(w.text, w.conf)] + list(w.alts)
         match = None
         for text, conf in readings:
@@ -93,6 +94,5 @@ def cross_check(words: list[Word], lines: list[tuple[float, float, float, float,
             counts["agree"] += 1
         else:
             w.ocr_check = "disagree"
-            w.ocr_other = [ln[4] for ln in covering]  # kept so a third reader can side with one engine
             counts["disagree"] += 1
     return counts

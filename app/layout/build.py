@@ -10,6 +10,7 @@ from app.config import get_settings
 from app.layout.quality import MIN_LAYER_OVERLAP, text_layer_flags, token_overlap
 from app.layout.render import copy_image_page, render_pdf_pages
 from app.layout.types import DocLayout, PageLayout
+from app.pipeline import progress
 
 
 class OcrUnavailable(RuntimeError):
@@ -65,10 +66,13 @@ def build_layout(path: Path, sha256: str, kind: str, cache_dir: Path) -> DocLayo
     out_dir = cache_dir / sha256
     pages: list[PageLayout] = []
     if kind == "pdf":
+        progress.step("layout", "Preparing the page images")
         images = render_pdf_pages(path, out_dir)
         for (width, height, words), (img_path, _, _) in zip(read_pdf_words(path), images):
             n = len(pages) + 1
             flags = text_layer_flags(words)
+            progress.step("layout", f"Page {n} of {len(images)}: " + ("no usable text layer, reading it by OCR" if flags
+                          else "reading its text layer"), page=n, pages=len(images))
             if flags:
                 try:
                     page = ocr_page(path, n, "pdf", out_dir)  # replaces page-<n>.png with the deskewed scan
@@ -86,6 +90,7 @@ def build_layout(path: Path, sha256: str, kind: str, cache_dir: Path) -> DocLayo
             pages.append(page)
     else:
         img_path, img_w, img_h = copy_image_page(path, out_dir)
+        progress.step("layout", "An image: reading it by OCR", page=1, pages=1)
         try:
             page = ocr_page(path, 1, "image", out_dir)
             page.quality_flags.insert(0, "image_input")

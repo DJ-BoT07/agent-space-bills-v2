@@ -15,8 +15,10 @@ from app.config import get_settings
 from app.db import session_scope
 from app.layout.build import build_layout
 from app.models import ProcessingRun
+from app.output import ocr_comparison
 from app.output.json_writer import result_path, write_result
 from app.output.schema import DocumentResult
+from app.pipeline import progress
 from app.pipeline.extract import extract_candidates, get_router, verify
 from app.pipeline.ingest import ingest
 from app.pipeline.persist import save_document
@@ -80,7 +82,13 @@ def process_file(path: Path, origin: Literal["samples", "upload"] = "samples",
         if on_request and ex.model is None:
             raise ModelUnavailable(ex.providers_tried, get_router().retry_in_s())
 
+        progress.step("verify", "Grounding every value on the page and checking the arithmetic")
         result, fields = verify(layout, ex, path.name, settings.review_threshold)
+        vision = next((a for a in ex.providers_tried if a.get("ok") and "ocr_words" in a), None)
+        ocr_comparison.write(settings.cache_dir / f.sha256 / ocr_comparison.FILE_NAME,
+                             ocr_comparison.build(layout, {k: r.word_ids for k, r in fields.items()},
+                                                  vision.get("model") if vision else None))
+        progress.step("save", "Saving to the database and results/")
         target = result_path(settings.results_dir, path.name, origin, f.sha256)
         save_document(result, fields, sha256=f.sha256, origin=origin,
                       storage_path=str(path), result_path=str(target))

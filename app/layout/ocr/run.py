@@ -19,6 +19,7 @@ from app.layout.lines import group_lines
 from app.layout.ocr.preprocess import prepare
 from app.layout.ocr.tesseract_engine import TesseractEngine, get_engine
 from app.layout.types import PageLayout, Word
+from app.pipeline import progress
 
 
 def _stretch(gray: np.ndarray, lo: float = 0.5, hi: float = 60) -> np.ndarray:
@@ -63,13 +64,19 @@ def ocr_image(img: Image.Image, page: int, image_out: Path) -> PageLayout:
     # The watermark-suppressed image from prepare() is not used: on the sample scan the stamp is
     # the same grey as the text and adaptive thresholding erased the text too (measured, see
     # design doc §5.3). A contrast-stretched copy is read instead.
+    progress.within_page(0.03, "OCR: cleaning up the image (grey, size, straightening)")
     level, _clean, angle = prepare(img)
     engine = get_engine(settings.ocr_engine)
+    progress.within_page(0.1, "OCR: Tesseract, first pass")
     first = engine.read(_stretch(level), page, settings.ocr_langs)
+    progress.within_page(0.42, "OCR: Tesseract, second pass")
     second = (TesseractEngine(psm=6) if isinstance(engine, TesseractEngine) else engine).read(level, page, settings.ocr_langs)
     words = merge_passes(first, second)
+    for w in words:  # kept as read, for the comparison shown to a person (checks may change w.text)
+        w.tesseract = [(w.text, w.conf)] + [a for a in w.alts if a[0] != w.text]
     flags: list[str] = []
     if settings.ocr_second_engine == "rapidocr":
+        progress.within_page(0.72, "OCR: RapidOCR, checking every word")
         try:
             from app.layout.ocr.rapid_engine import cross_check, read_lines
 

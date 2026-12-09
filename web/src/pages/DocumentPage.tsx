@@ -1,13 +1,14 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bot, Check, ChevronLeft, CircleAlert, CircleCheck, CircleX, Copy, Download, Info, Layers, RefreshCw, Trash2 } from "lucide-react";
 import { api, downloadJson } from "../api";
 import { useDelete } from "../hooks";
-import type { DocumentDetail, FieldRow } from "../types";
+import type { DocumentDetail, FieldRow, OcrWord } from "../types";
 import { Explanation, ModelDrawer, ModelView } from "./ModelPanels";
+import { OcrView, wordOutcome } from "./OcrPanel";
 
 const THRESHOLD = 0.8;
-type Tab = "header" | "lines" | "checks" | "reasons" | "model" | "json";
+type Tab = "header" | "lines" | "checks" | "ocr" | "reasons" | "model" | "json";
 
 function level(conf: number): "good" | "warn" | "bad" {
   return conf >= THRESHOLD ? "good" : conf >= 0.5 ? "warn" : "bad";
@@ -49,13 +50,27 @@ const HEADER_ROWS: [string, string][] = [
   ["declared_total", "Amount due (as printed)"],
 ];
 
-function PageViewer({ doc, selected, onSelect }: { doc: DocumentDetail; selected: string | null; onSelect: (k: string) => void }) {
+/** "header.declared_total" -> "Amount due (as printed)"; "line_items[3].line_total" -> "line 3 total" */
+function fieldLabel(key: string): string {
+  const h = HEADER_ROWS.find(([col]) => `header.${col}` === key);
+  if (h) return h[1];
+  const m = key.match(/^line_items\[(\d+)\]\.(.*)$/);
+  return m ? `line ${m[1]} ${m[2].replace(/^line_/, "").replace(/_/g, " ")}` : key;
+}
+
+function PageViewer({ doc, selected, onSelect, words, selectedWord, onSelectWord }: {
+  doc: DocumentDetail; selected: string | null; onSelect: (k: string) => void;
+  words?: OcrWord[]; selectedWord?: string | null; onSelectWord?: (id: string) => void;  // the OCR tab's words
+}) {
   const [page, setPage] = useState(1);
-  const boxes = doc.fields.filter((f) => f.page === page && f.bbox);
+  const jumpTo = words?.find((w) => w.id === selectedWord)?.page;
+  useEffect(() => { if (jumpTo) setPage(jumpTo); }, [jumpTo, selectedWord]);
+  const boxes = words ? [] : doc.fields.filter((f) => f.page === page && f.bbox);
+  const wordBoxes = (words ?? []).filter((w) => w.page === page);
   return (
     <div className="viewer">
       <div className="viewer-head">
-        <Layers size={13} /> Page {page} of {doc.pages.length || 1} · {boxes.length} fields
+        <Layers size={13} /> Page {page} of {doc.pages.length || 1} · {words ? `${wordBoxes.length} OCR words compared` : `${boxes.length} fields`}
         <span className="spacer" />
         {doc.pages.length > 1 && doc.pages.map((p) => (
           <button key={p.n} className={`page-btn ${p.n === page ? "active" : ""}`} onClick={() => setPage(p.n)} aria-label={`Page ${p.n}`}>
@@ -77,20 +92,49 @@ function PageViewer({ doc, selected, onSelect }: { doc: DocumentDetail; selected
             />
           );
         })}
+        {wordBoxes.map((w) => {
+          const [x0, y0, x1, y1] = w.bbox;
+          const o = wordOutcome(w);
+          return (
+            <div
+              key={w.id}
+              className={`box wbox ${o.tone} ${selectedWord === w.id ? "selected" : ""}`}
+              style={{ left: `${x0 * 100}%`, top: `${y0 * 100}%`, width: `${(x1 - x0) * 100}%`, height: `${(y1 - y0) * 100}%` }}
+              title={`Tesseract ${w.tesseract.map((t) => `'${t.text}'`).join(" / ")} · RapidOCR ${w.rapidocr ? `'${w.rapidocr}'` : "no text"}`
+                + `${w.model === null ? "" : ` · image model ${w.model ? `'${w.model}'` : "could not read"}`} → ${o.label}`}
+              onClick={() => onSelectWord?.(w.id)}
+            />
+          );
+        })}
       </div>
-      <div className="legend">
-        <span><i style={{ background: "var(--good)" }} />≥ 0.80</span>
-        <span><i style={{ background: "var(--warn)" }} />≥ 0.50</span>
-        <span><i style={{ background: "var(--bad)" }} />below</span>
-        <span>click a box or a row to link them</span>
-      </div>
+      {words && doc.ocr?.mode === "text_layer" ? (
+        <div className="legend">
+          <span><i style={{ background: "var(--good)" }} />matches PDF text</span>
+          <span><i style={{ background: "var(--warn)" }} />differs from PDF text</span>
+          <span><i style={{ background: "var(--bad)" }} />engines read differently</span>
+        </div>
+      ) : words ? (
+        <div className="legend">
+          <span><i style={{ background: "var(--good)" }} />engines agree</span>
+          <span><i style={{ background: "var(--bad)" }} />read differently</span>
+          <span><i style={{ background: "var(--ai, #8b5cf6)" }} />settled by image model</span>
+          <span><i style={{ background: "var(--muted)" }} />Tesseract only</span>
+        </div>
+      ) : (
+        <div className="legend">
+          <span><i style={{ background: "var(--good)" }} />≥ 0.80</span>
+          <span><i style={{ background: "var(--warn)" }} />≥ 0.50</span>
+          <span><i style={{ background: "var(--bad)" }} />below</span>
+          <span>click a box or a row to link them</span>
+        </div>
+      )}
     </div>
   );
 }
 
 // The API adds these to the result file for the UI (word boxes, page sizes, the row id);
 // the JSON tab shows the file as written to results/, without them.
-const UI_ONLY = new Set(["id", "pages", "fields", "origin"]);
+const UI_ONLY = new Set(["id", "pages", "fields", "origin", "ocr"]);
 
 const TOKEN = /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false)\b|\b(null)\b|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/g;
 
@@ -143,6 +187,7 @@ export default function DocumentPage({ id }: { id: string }) {
   });
   const [tab, setTab] = useState<Tab>("header");
   const [selected, setSelected] = useState<string | null>(null);
+  const [selectedWord, setSelectedWord] = useState<string | null>(null);
   const health = useQuery({ queryKey: ["health"], queryFn: api.health, refetchInterval: 30000 });
   // the model features (Check with model, the explanation, the Model tab) appear only when a
   // provider is actually there: Groq reachable with a valid key, or Ollama running with its model
@@ -194,11 +239,19 @@ export default function DocumentPage({ id }: { id: string }) {
     { key: "header", label: "Header", count: String(HEADER_ROWS.length) },
     { key: "lines", label: "Line items", count: String(doc.line_items.length) },
     { key: "checks", label: "Checks", count: r ? `${checksPassed}/${r.checks.length}` : "0" },
+    { key: "ocr", label: "OCR engines", count: !doc.ocr ? "" : String(doc.ocr.mode === "text_layer"
+        ? doc.ocr.pages.reduce((n, p) => n + (p.differ_text_layer ?? 0), 0)
+        : doc.ocr.pages.reduce((n, p) => n + p.disagree, 0)) },
     { key: "reasons", label: "Review reasons", count: String(doc.review_reasons.length) },
     { key: "model", label: "AI model", count: doc.model_check?.provider ? "✓" : "" },
     { key: "json", label: "JSON", count: "" },
   ].filter((t) => t.key !== "model" || hasModel) as { key: Tab; label: string; count: string }[];
   const shown: Tab = tab === "model" && !hasModel ? "header" : tab;
+  // on the OCR tab the page shows the compared words: the disputed ones and the selected field's
+  const ocrWords = shown === "ocr" && doc.ocr
+    ? doc.ocr.words.filter((w) => w.check === "disagree" || w.by?.startsWith("vision:") || w.model !== null
+        || w.matches_text_layer === false || (selected != null && (doc.ocr!.fields[selected] ?? []).includes(w.id)))
+    : undefined;
 
   return (
     <section className="main">
@@ -280,7 +333,8 @@ export default function DocumentPage({ id }: { id: string }) {
       </div>
 
       <div className="detail">
-        <PageViewer doc={doc} selected={selected} onSelect={setSelected} />
+        <PageViewer doc={doc} selected={selected} onSelect={setSelected}
+                    words={ocrWords} selectedWord={selectedWord} onSelectWord={setSelectedWord} />
         <div className="detail-panel">
           <div className="tabs" role="tablist" aria-label="Bill sections">
             {TABS.map((t) => (
@@ -371,6 +425,11 @@ export default function DocumentPage({ id }: { id: string }) {
                   </tbody>
                 </table>
               </>
+            )}
+
+            {shown === "ocr" && (
+              <OcrView docId={doc.id} ocr={doc.ocr} field={selected} fieldLabel={fieldLabel}
+                       selectedWord={selectedWord} onSelectWord={setSelectedWord} />
             )}
 
             {shown === "model" && <ModelView mc={doc.model_check} />}

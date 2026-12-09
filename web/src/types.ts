@@ -129,4 +129,34 @@ export interface DocumentDetail {
   model_check?: ModelCheck | null;
   pages: { n: number; width_px: number; height_px: number }[];
   fields: FieldRow[];
+  /** What each OCR reader read (scanned pages only; null for a text-layer PDF). */
+  ocr?: OcrComparison | null;
+}
+
+/** One OCR'd word as each reader read it. */
+export interface OcrWord {
+  id: string;
+  page: number;
+  bbox: [number, number, number, number];
+  text: string;  // the reading the service kept
+  conf: number;
+  tesseract: { text: string; conf: number }[];  // first: the pass kept; then the other pass
+  rapidocr: string | null;  // RapidOCR's text of the line around the word
+  model: string | null;  // image model: null not asked, "" could not read
+  check: "agree" | "disagree" | null;
+  by: string | null;  // "rapidocr" | "vision:<model>"
+  text_layer?: string | null;  // text-layer PDF only: the PDF's own text at the word's spot
+  matches_text_layer?: boolean | null;  // an engine read exactly that text (null: no PDF text there)
+}
+
+export interface OcrComparison {
+  mode?: "scan" | "text_layer";  // scan: read by OCR; text_layer: engines run on a PDF with text, on request
+  note?: string;
+  engines: string[];
+  image_model: string | null;
+  pages: { page: number; words: number; agree: number; disagree: number; unchecked: number;
+           settled_by_model: number; asked_model: number;
+           match_text_layer?: number; differ_text_layer?: number; no_text_layer?: number }[];
+  words: OcrWord[];
+  fields: Record<string, string[]>;
 }

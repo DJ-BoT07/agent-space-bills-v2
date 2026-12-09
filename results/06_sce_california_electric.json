@@ -340,12 +340,12 @@
     "header.base_unit": {
       "page": 1,
       "bbox": [
-        0.0588,
-        0.1941,
+        0.914,
+        0.7401,
         0.9672,
         0.7515
       ],
-      "text_span": "$451.25 | SOUTH, CA 90000-0000",
+      "text_span": "$451.25",
       "extractor": "heuristic"
     },
     "header.billing_period_start": {

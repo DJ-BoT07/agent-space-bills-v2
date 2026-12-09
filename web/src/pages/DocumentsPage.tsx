@@ -178,7 +178,7 @@ export default function DocumentsPage({ filter }: { filter: Filter }) {
       </div>
 
       {(dragging || upload.isPending) && (
-        <div className="drop-hint"><Upload size={14} /> {upload.isPending ? "Processing the bill… OCR can take a moment." : "Drop the bill to process it"}</div>
+        <div className="drop-hint"><Upload size={14} /> {upload.isPending ? "Processing the bill… progress is shown at the bottom right." : "Drop the bill to process it"}</div>
       )}
       {upload.isError && <p className="error">{(upload.error as Error).message}</p>}
       {docs.isError && <p className="error">{(docs.error as Error).message}</p>}
