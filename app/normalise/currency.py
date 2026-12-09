@@ -9,7 +9,7 @@ ISO_CODES = {
     "ZAR", "SEK", "NOK", "DKK", "PLN", "CZK", "HUF", "BRL", "MXN", "CNY", "HKD", "LKR",
     "NPR", "BDT", "PKR", "IDR", "MYR", "THB", "PHP", "KRW",
 }
-SYMBOLS = {"₹": "INR", "€": "EUR", "£": "GBP", "¥": "JPY", "C$": "CAD", "CA$": "CAD", "A$": "AUD", "US$": "USD"}
+SYMBOLS = {"₹": "INR", "€": "EUR", "£": "GBP", "¥": "JPY", "C$": "CAD", "CA$": "CAD", "A$": "AUD", "$": "USD"}
 _RS_RE = re.compile(r"(?<![a-z])(rs\.?|inr)(?![a-z])", re.I)
 _ISO_RE = re.compile(r"(?<![A-Za-z])(" + "|".join(sorted(ISO_CODES)) + r")(?![A-Za-z])")
 
