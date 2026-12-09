@@ -43,11 +43,15 @@ def build_vision_provider(settings: Settings):
     """The image-reading model on the OpenAI-compatible endpoint, or None when not configured."""
     if "openai_compat" not in settings.provider_order or not settings.openai_compat_vision_model:
         return None
+    # Vision model requires an API key
+    api_key = settings.openai_compat_api_key.get_secret_value() if settings.openai_compat_api_key else ""
+    if not api_key:
+        return None
     from app.adapters.openai_compat import OpenAICompatProvider
 
     label = settings.openai_compat_label or "openai_compat"
     return OpenAICompatProvider(settings.openai_compat_base_url, settings.openai_compat_vision_model,
-                                settings.openai_compat_api_key.get_secret_value(), label=f"{label}-vision",
+                                api_key, label=f"{label}-vision",
                                 timeout_s=settings.openai_compat_timeout_s,
                                 rate_limit_wait_s=settings.openai_compat_rate_limit_wait_s)
 

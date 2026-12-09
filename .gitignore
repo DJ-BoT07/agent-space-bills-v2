@@ -37,6 +37,7 @@ results/uploads/
 # personal notes (not deliverables)
 docs/email-draft.md
 docs/loom-script.md
+docs/codebase-tour.md
 web/*.tsbuildinfo
 
 # chat transcripts (not deliverables)

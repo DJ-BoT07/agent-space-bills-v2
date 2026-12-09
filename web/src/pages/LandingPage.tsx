@@ -57,11 +57,25 @@ function Nav({ onStart, busy }: { onStart: () => void; busy: boolean }) {
 
 /* ------------------------------------------------------------------ hero */
 
+/** A short looping animation of a PDF becoming structured data. Muted, inline and decorative;
+ * with reduced motion it does not play by itself (the first frame shows, with controls). */
+function HeroVideo() {
+  const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  return (
+    <figure className="as-hero-video">
+      <video src="/landing/hero.mp4" poster="/landing/hero-poster.jpg" width={720} height={720}
+             muted loop playsInline preload="metadata" autoPlay={!reduce} controls={reduce}
+             aria-label="Animation: a PDF bill turning into structured data" />
+    </figure>
+  );
+}
+
 function Hero({ onStart, busy, error }: { onStart: () => void; busy: boolean; error?: string }) {
   return (
     <section className="as-hero" id="product">
       <div className="as-glow" aria-hidden="true" />
       <div className="as-container">
+        <div className="as-hero-split">
         <Reveal className="as-hero-copy">
           <span className="as-eyebrow">Document intelligence, reimagined</span>
           <h1>From messy documents{" "}<br />to data you can trust.</h1>
@@ -78,6 +92,10 @@ function Hero({ onStart, busy, error }: { onStart: () => void; busy: boolean; er
           {error && <p className="as-error" role="alert">{error}</p>}
           <p className="as-hero-note">Built for accuracy. Designed for operational scale.</p>
         </Reveal>
+        <Reveal delay={60} className="as-hero-media">
+          <HeroVideo />
+        </Reveal>
+        </div>
         <Reveal delay={120} className="as-hero-visual">
           <DashboardPreview />
         </Reveal>
